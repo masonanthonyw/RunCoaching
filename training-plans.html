@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Plans | Mason Watkins Athletics</title>
+<meta name="description" content="16-week training plans for 5K, 10K, half marathon and marathon. Preview a full sample week for your level.">
+<link rel="icon" href="assets/img/logo-mark-light.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.pk{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;min-height:116px;padding:20px 24px;background:transparent;color:#FFFFFF;border:2px solid #5A5A5E;cursor:pointer;text-align:left;font-family:'Barlow',system-ui,sans-serif}
+.pk:hover{border-color:#FFFFFF}
+.pk .pn{font-family:'Anton','Impact',sans-serif;font-size:42px;line-height:1;text-transform:uppercase}
+.pk .ps{font-size:15px;font-weight:600;letter-spacing:.06em;color:#D1D5DB}
+.pk-on{background:#D8132B;border-color:#D8132B}
+.pk-on .ps{color:#FFFFFF}
+.lv{min-height:52px;padding:0 28px;background:transparent;color:#FFFFFF;border:2px solid #5A5A5E;cursor:pointer;font-family:'Barlow',system-ui,sans-serif;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.lv:hover{border-color:#FFFFFF}
+.lv-on{background:#FFFFFF;color:#0B0B0C;border-color:#FFFFFF}
+.row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:0 32px;padding:24px 0;border-top:1px dashed #BDBDB8}
+.row-first{border-top:3px solid #0B0B0C;padding-top:32px}
+.day{font-size:68px;line-height:1;color:#0B0B0C}
+.btitle{font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;margin-top:14px}
+.meta{font-size:15px;font-weight:600;letter-spacing:.06em;color:#4A4A4D;margin-left:14px}
+.stat{border:2px solid #0B0B0C;padding:22px 24px}
+.stat .sn{font-family:'Anton','Impact',sans-serif;font-size:64px;line-height:1}
+.stat .sl{margin-top:8px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4A4A4D}
+@media (max-width:760px){.row{grid-template-columns:1fr;gap:10px}.day{font-size:52px}.meta{display:block;margin:8px 0 0}}
+</style>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/layout.js" defer></script>
+<script src="assets/js/dc-lite.js" defer></script>
+<script src="assets/js/training-plans.js" defer></script>
+</head>
+<body>
+<div data-layout="nav"></div>
+<template data-dc="training-plans">
+<div style="width:100%;background:#FFFFFF;color:#0B0B0C;font-family:'Barlow',system-ui,sans-serif"><div class="dk" style="background:#0B0B0C;padding:clamp(56px,8vw,112px) 24px clamp(64px,8vw,104px);border-bottom:8px solid #D8132B;"><div style="max-width:1240px;margin:0 auto"><div class="eyebrow">Training plans</div>
+<h1 class="disp h1" style="margin-top:20px">Pick your race.<br>See your week.</h1><p class="lead" style="margin-top:28px;max-width:660px">Every plan is a 16-week block delivered on your Final Surge calendar. Choose a distance and a level to see a full sample week: easy runs, speed development, threshold work, long runs, strength and mobility.</p>
+<div style="margin-top:56px"><div class="eyebrow">Step 1 · Choose your race</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px"><sc-for list="{{dists}}" as="r" hint-placeholder-count="4"><button type="button" class="{{r.cls}}" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}"><span class="pn">{{r.name}}</span><span class="ps">{{r.sub}}</span></button></sc-for>
+</div>
+<div class="eyebrow" style="margin-top:40px">Step 2 · Choose your level</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><sc-for list="{{lvls}}" as="v" hint-placeholder-count="3"><button type="button" class="{{v.cls}}" aria-pressed="{{v.pressed}}" onClick="{{v.pick}}">{{v.name}}</button></sc-for>
+</div>
+</div>
+</div>
+</div>
+<div class="" style="background:#FFFFFF;padding:clamp(72px,9vw,128px) 24px;"><div style="max-width:1240px;margin:0 auto"><div style="display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-end;justify-content:space-between"><div style="max-width:780px"><div class="eyebrow">Sample training week</div>
+<h2 class="disp h2" style="margin-top:16px">{{title}}</h2><p class="lead" style="margin-top:24px">{{distBlurb}}</p>
+<p class="lead" style="margin-top:12px"><strong>{{levelName}}:</strong> {{levelBlurb}}</p>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:48px"><div class="stat"><div class="sn">{{miles}}</div>
+<div class="sl">Miles this week</div>
+</div>
+<div class="stat"><div class="sn">{{runDays}}</div>
+<div class="sl">Run days</div>
+</div>
+<div class="stat"><div class="sn">{{strN}}</div>
+<div class="sl">Strength sessions</div>
+</div>
+<div class="stat"><div class="sn">{{mobN}}</div>
+<div class="sl">Mobility sessions</div>
+</div>
+</div>
+<div style="margin-top:56px"><sc-for list="{{blocks}}" as="b" hint-placeholder-count="10"><div class="{{b.rowCls}}"><div><sc-if value="{{b.first}}" hint-placeholder-val="{{ true }}"><div class="day disp">{{b.day}}</div>
+</sc-if>
+</div>
+<div style="min-width:0"><div><span class="{{b.chip}}">{{b.type}}</span><span class="meta">{{b.meta}}</span></div>
+<h3 class="btitle">{{b.title}}</h3><sc-if value="{{b.has1}}" hint-placeholder-val="{{ true }}"><div class="li">{{b.l1}}</div>
+</sc-if>
+<sc-if value="{{b.has2}}" hint-placeholder-val="{{ true }}"><div class="li">{{b.l2}}</div>
+</sc-if>
+<sc-if value="{{b.has3}}" hint-placeholder-val="{{ true }}"><div class="li">{{b.l3}}</div>
+</sc-if>
+<sc-if value="{{b.has4}}" hint-placeholder-val="{{ true }}"><div class="li">{{b.l4}}</div>
+</sc-if>
+<sc-if value="{{b.has5}}" hint-placeholder-val="{{ true }}"><div class="li">{{b.l5}}</div>
+</sc-if>
+<sc-if value="{{b.has6}}" hint-placeholder-val="{{ true }}"><div class="li">{{b.l6}}</div>
+</sc-if>
+<sc-if value="{{b.has7}}" hint-placeholder-val="{{ true }}"><div class="li">{{b.l7}}</div>
+</sc-if>
+<sc-if value="{{b.has8}}" hint-placeholder-val="{{ true }}"><div class="li">{{b.l8}}</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+<div style="border-top:3px solid #0B0B0C"></div>
+</div>
+<p style="margin-top:32px;max-width:820px;font-size:16px;line-height:1.6;color:#4A4A4D">This is one representative week from the build phase of a 16-week plan. Volume and intensity progress week to week. Effort is given as RPE (rate of perceived exertion, 1 to 10): 3–4 is easy and conversational, 6 is steady, 7 is threshold, 8 and above is hard.</p>
+</div>
+</div>
+<div class="dk" style="background:#0B0B0C;padding:clamp(72px,9vw,128px) 24px;"><div style="max-width:1240px;margin:0 auto"><div style="display:flex;flex-wrap:wrap;gap:32px 64px;align-items:center;justify-content:space-between"><div style="max-width:720px"><h2 class="disp h2" style="font-size:clamp(40px,5vw,72px)">Run this plan.</h2><p class="lead" style="margin-top:20px">Buy the 16-week {{title}} plan on Final Surge. It is a one-time purchase and the plan is followed as written. Questions along the way? Reach out by email or through Final Surge.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;min-width:260px"><a class="btn btn-red" href="#finalsurge-link">Buy on Final Surge</a><a class="btn btn-wline" href="plans.html">Want weekly changes? See coaching</a></div>
+</div>
+</div>
+</div>
+</div>
+</template>
+<div data-layout="footer"></div>
+
+</body>
+</html>
