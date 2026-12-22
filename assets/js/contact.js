@@ -14,7 +14,7 @@ return e;
 async send(f) {
 // Paste a Formspree form URL (https://formspree.io/f/your-id) or https://api.web3forms.com/submit here.
 const ENDPOINT = SITE_CONFIG.inquiryFormEndpoint || ''; // set in assets/js/config.js
-if (!ENDPOINT) { await new Promise((r) => setTimeout(r, 800)); return { preview: true }; }
+if (!ENDPOINT) throw new Error('Inquiry form unavailable');
 const res = await fetch(ENDPOINT, {
 method: 'POST',
 headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -22,7 +22,7 @@ headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
 body: JSON.stringify({ name: f.name.trim(), email: f.email.trim(), message: f.goals.trim() })
 });
 if (!res.ok) throw new Error('Form endpoint answered ' + res.status);
-return { preview: false };
+
 }
 renderVals() {
 const s = this.state || {};
@@ -30,8 +30,11 @@ const f = s.f || { name: '', email: '', goals: '' };
 const err = s.err || {};
 const status = s.status || 'idle';
 if (!this.refFns) this.refFns = {};
-const out = { showForm: status !== 'sent', sent: status === 'sent', sending: status === 'sending', isError: status === 'error',
-btnLabel: status === 'sending' ? 'Sending…' : 'Send inquiry', preview: !!s.preview, sentName: s.sentName || '' };
+const available = Boolean(SITE_CONFIG.inquiryFormEndpoint);
+const out = {
+unavailable: !available, emailReady: Boolean(SITE_CONFIG.email), mailLink: 'mailto:' + SITE_CONFIG.email,
+showForm: available && status !== 'sent', sent: status === 'sent', sending: status === 'sending', isError: status === 'error',
+btnLabel: status === 'sending' ? 'Sending…' : 'Send inquiry', sentName: s.sentName || '' };
 ['name', 'email', 'goals'].forEach((k) => {
 out[k + 'Val'] = f[k];
 out[k + 'Bad'] = !!err[k];
@@ -50,14 +53,14 @@ out.hasSummary = !!s.tried && count > 0;
 out.summary = count === 1 ? 'Please fix the highlighted field.' : 'Please fix the ' + count + ' highlighted fields.';
 out.submit = async (ev) => {
 ev.preventDefault();
-if (status === 'sending') return;
+if (!available || status === 'sending') return;
 const v = this.validate(f);
 const bad = ['name', 'email', 'goals'].filter((k) => v[k]);
 if (bad.length) { this.setState({ err: v, tried: true }); const el = this['el_' + bad[0]]; if (el) el.focus(); return; }
 this.setState({ status: 'sending', err: {}, tried: false });
 try {
-const r = await this.send(f);
-this.setState({ status: 'sent', preview: r.preview, sentName: f.name.trim().split(/\s+/)[0] });
+await this.send(f);
+this.setState({ status: 'sent', sentName: f.name.trim().split(/\s+/)[0] });
 } catch (e) {
 console.error('Inquiry form failed to send:', e);
 this.setState({ status: 'error' });

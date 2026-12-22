@@ -3,8 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact | Mason Watkins Athletics</title>
-<meta name="description" content="Questions before you sign up? Send an inquiry and get the plan that fits.">
+<title>Running Coaching Inquiries | Mason Watkins Athletics</title>
+<meta name="description" content="Check inquiry availability, compare coaching options and find out how to start training with Mason Watkins.">
+<link rel="canonical" href="https://masonwatkinsathletics.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Running Coaching Inquiries | Mason Watkins Athletics">
+<meta property="og:description" content="Check inquiry availability, compare coaching options and find out how to start training with Mason Watkins.">
+<meta property="og:url" content="https://masonwatkinsathletics.com/contact.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://masonwatkinsathletics.com/#organization",
+      "name": "Mason Watkins Athletics",
+      "url": "https://masonwatkinsathletics.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://masonwatkinsathletics.com/#mason-watkins",
+      "name": "Mason Watkins",
+      "jobTitle": "Running coach",
+      "url": "https://masonwatkinsathletics.com/about.html",
+      "worksFor": {
+        "@id": "https://masonwatkinsathletics.com/#organization"
+      }
+    }
+  ]
+}
+</script>
 <link rel="icon" href="assets/img/logo-mark-light.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,19 +43,23 @@
 <script src="assets/js/dc-lite.js" defer></script>
 <script src="assets/js/contact.js" defer></script>
 </head>
-<body>
+<body class="mwa-public">
+<a class="skip-link" href="#main">Skip to content</a>
 <div data-layout="nav"></div>
-<template data-dc="contact">
+<main id="main">
 <div style="width:100%;background:#FFFFFF;color:#0B0B0C;font-family:'Barlow',system-ui,sans-serif"><div class="dk" style="background:#0B0B0C;padding:clamp(56px,8vw,112px) 24px clamp(64px,8vw,104px);border-bottom:8px solid #D8132B;"><div style="max-width:1240px;margin:0 auto"><div class="eyebrow">Contact</div>
-<h1 class="disp h1" style="margin-top:20px">Let's talk about<br>your goals</h1><p class="lead" style="margin-top:28px;max-width:660px">Email me with any questions before you sign up, or send an inquiry and I will help you pick the right plan.</p>
+<h1 class="disp h1" style="margin-top:20px">Let's talk about<br>your goals</h1><p class="lead" style="margin-top:28px;max-width:660px">Choosing between a training plan and coaching? <a class="text-link" href="plans.html#compare">Compare your options</a> or <a class="text-link" href="plans.html#how-it-works">see how coaching starts</a>.</p>
 </div>
 </div>
-<div class="" style="background:#F2F2F0;padding:clamp(72px,9vw,128px) 24px;"><div style="max-width:1240px;margin:0 auto"><div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start"><div class="dk" style="flex:1 1 380px;min-width:0;background:#0B0B0C;color:#FFFFFF;padding:40px;display:flex;flex-direction:column;gap:20px"><div class="disp" style="font-size:44px">Questions first?</div>
-<p class="lead">Ask me anything about plans, pricing or whether coaching is right for you before you sign up.</p>
-<a class="btn btn-red" href="mailto:you@example.com">Email Mason [YOUR EMAIL]</a><a href="plans.html" style="font-weight:700;text-decoration:underline;color:#FFFFFF">Or go straight to coaching plans</a></div>
-<div style="flex:1.3 1 440px;min-width:0;background:#FFFFFF;border:2px solid #0B0B0C;padding:40px;display:flex;flex-direction:column;gap:20px"><div class="disp" style="font-size:44px">Ready to start?</div>
-<p class="lead">Tell me about your running and your goal. I will reply with the plan that fits and how to sign up for your first month.</p>
-<sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}"><form onSubmit="{{submit}}" aria-label="Coaching inquiry" style="display:flex;flex-direction:column;gap:20px"><p style="font-size:15px;color:#4A4A4D">All fields are required.</p>
+<noscript><p class="race-guide">Enable JavaScript to check inquiry availability.</p></noscript>
+<template data-dc="contact">
+<div class="" style="background:#F2F2F0;padding:clamp(52px,6.5vw,96px) 24px;"><div style="max-width:1240px;margin:0 auto"><div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start"><div class="dk" style="flex:1 1 380px;min-width:0;background:#0B0B0C;color:#FFFFFF;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:20px"><h2 class="disp" style="font-size:44px">Questions first?</h2>
+<p class="lead">See what each option includes, how often we’ll talk and what happens if you need time off.</p>
+<sc-if value="{{emailReady}}"><a class="btn btn-red" href="{{mailLink}}">Email Mason</a></sc-if><a href="plans.html" style="font-weight:700;text-decoration:underline;color:#FFFFFF">See coaching plans</a></div>
+<div style="flex:1.3 1 440px;min-width:0;background:#FFFFFF;border:2px solid #0B0B0C;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:20px"><h2 class="disp" style="font-size:40px">Coaching inquiries</h2>
+<sc-if value="{{unavailable}}"><p class="lead">Online inquiries are temporarily unavailable.</p>
+<a class="text-link" href="training-plans.html">Explore a sample training week</a></sc-if>
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}"><p class="lead">Tell me about your running and your goal. I’ll reply by email.</p><form onSubmit="{{submit}}" aria-label="Coaching inquiry" style="display:flex;flex-direction:column;gap:20px"><p style="font-size:15px;color:#4A4A4D">All fields are required.</p>
 <sc-if value="{{hasSummary}}" hint-placeholder-val="{{ false }}"><p class="f-sum" role="alert">{{summary}}</p>
 </sc-if>
 <div><label class="f-lab" for="inq-name">Name</label><input id="inq-name" class="{{nameCls}}" value="{{nameVal}}" onChange="{{nameSet}}" aria-required="true" aria-invalid="{{nameBad}}" aria-describedby="inq-name-err" ref="{{nameRef}}" type="text" autocomplete="name" maxlength="120"><sc-if value="{{nameBad}}" hint-placeholder-val="{{ false }}"><p class="f-err" id="inq-name-err">{{nameErr}}</p>
@@ -46,33 +78,16 @@
 </sc-if>
 <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div role="status" style="border-top:4px solid #D8132B;padding-top:24px"><div class="disp" style="font-size:36px">Thanks, {{sentName}}.</div>
 <p class="lead" style="margin-top:16px">Your inquiry is in. I will read it and reply by email with next steps.</p>
-<sc-if value="{{preview}}" hint-placeholder-val="{{ false }}"><p class="f-help" style="margin-top:12px">Preview only: this form is not connected to an inbox yet, so nothing was sent.</p>
-</sc-if>
 <a class="btn btn-ink" href="plans.html" style="margin-top:28px">See coaching plans</a></div>
 </sc-if>
 </div>
 </div>
 </div>
 </div>
-<div class="dk" style="background:#0B0B0C;padding:clamp(72px,9vw,128px) 24px;"><div style="max-width:1240px;margin:0 auto"><div style="max-width:780px"><div class="eyebrow">What happens next</div>
-<h2 class="disp h2" style="margin-top:16px">From sign-up to first run</h2></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;margin-top:64px"><div style="border-top:3px solid #F2263B;padding-top:24px"><div class="disp" style="font-size:44px;color:#FFFFFF">1</div>
-<h3 style="font-size:24px;font-weight:700;margin-top:16px;line-height:1.2;color:#FFFFFF">Reach out or sign up</h3><p style="margin-top:12px;line-height:1.6;font-size:17px;color:#D1D5DB">Email me with any questions before you sign up, or go straight to signing up for your first month of coaching.</p>
-</div>
-<div style="border-top:3px solid #F2263B;padding-top:24px"><div class="disp" style="font-size:44px;color:#FFFFFF">2</div>
-<h3 style="font-size:24px;font-weight:700;margin-top:16px;line-height:1.2;color:#FFFFFF">In-depth intake form</h3><p style="margin-top:12px;line-height:1.6;font-size:17px;color:#D1D5DB">Once you sign up, you complete a detailed running intake form covering your background, schedule and goals.</p>
-</div>
-<div style="border-top:3px solid #F2263B;padding-top:24px"><div class="disp" style="font-size:44px;color:#FFFFFF">3</div>
-<h3 style="font-size:24px;font-weight:700;margin-top:16px;line-height:1.2;color:#FFFFFF">48-hour custom plan build</h3><p style="margin-top:12px;line-height:1.6;font-size:17px;color:#D1D5DB">Within 48 hours of receiving your intake form, I build and deliver your personalized training plan.</p>
-</div>
-<div style="border-top:3px solid #F2263B;padding-top:24px"><div class="disp" style="font-size:44px;color:#FFFFFF">4</div>
-<h3 style="font-size:24px;font-weight:700;margin-top:16px;line-height:1.2;color:#FFFFFF">Kickoff review</h3><p style="margin-top:12px;line-height:1.6;font-size:17px;color:#D1D5DB">Once your plan is delivered, we hop on a call to walk through the block and get you started.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
+
 </template>
+</div>
+</main>
 <div data-layout="footer"></div>
 
 </body>

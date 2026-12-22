@@ -17,33 +17,75 @@ if (!this.dot) return;
 const p = this.pos(this.d || 0);
 this.dot.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')');
 }
-fmtS(s) { return s < 60 ? s.toFixed(1) : Math.floor(s / 60) + ':' + (s % 60).toFixed(1).padStart(4, '0'); }
-fmtMile(s) { const r = Math.round(s); return Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0'); }
-racing() { return !!(this.hover || this.kb || this.tapped); }
-sync() { const r = this.racing(); if (r !== !!(this.state && this.state.racing)) this.setState({ racing: r }); }
+fmtS(s) {
+  const tenths = Math.round(s * 10);
+  if (tenths < 600) return (tenths / 10).toFixed(1);
+  return Math.floor(tenths / 600) + ':' + ((tenths % 600) / 10).toFixed(1).padStart(4, '0');
+}
+racing() { return this.reduce || !!(this.hover || this.tapped); }
+sync() {
+  const racing = this.racing();
+  if (racing === this.state.racing) return;
+  // A pace switch starts a fresh timed lap. Never mix the two efforts in a split.
+  this.d = this.simT = this.lapStart = this.last = 0;
+  this.v = racing ? this.RACE : this.EASY;
+  this.pace = racing ? '4:13' : '7:30';
+  this.splits = ['-', '-', '-'];
+  this.lastLap = '-';
+  this.setState({ racing, pace: this.pace, s1: '-', s2: '-', s3: '-', lastLap: '-' });
+}
 componentDidMount() {
-this.EASY = 1609.34 / 450; // 7:30 per mile, cruising
-this.RACE = 1609.34 / 253; // 4:13 per mile, Mason's mile PR
+this.EASY = 1609.344 / 450; // 7:30 per mile, cruising
+this.RACE = 1609.344 / 253; // 4:13 per mile, Mason's mile PR
 this.C = 12;               // time compression: a 4:13-pace lap plays in about 5 s
-this.d = 0; this.v = this.EASY; this.simT = 0; this.lapStart = 0; this.last = 0; this.paceAt = 0;
-this.splits = ['-', '-', '-']; this.lastLap = '-';
-this.place();
-this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-if (this.reduce) {
-const lap = 253 * 400 / 1609.34;
-this.setState({ still: true, pace: '4:13', s1: this.fmtS(lap / 4), s2: this.fmtS(lap / 2), s3: this.fmtS(lap * 3 / 4), lastLap: this.fmtS(lap) });
-return;
+this.last = 0;
+this.motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+this.inView = !('IntersectionObserver' in window);
+this.loop = (t) => {
+  this.step(t);
+  this.raf = requestAnimationFrame(this.loop);
+};
+this.schedule = () => {
+  cancelAnimationFrame(this.raf);
+  this.last = 0;
+  if (!document.hidden && this.inView && !this.reduce && !this.state.paused) {
+    this.raf = requestAnimationFrame(this.loop);
+  }
+};
+this.updateMotion = () => {
+  this.reduce = this.motion.matches;
+  this.tapped = this.hover = false;
+  this.d = this.simT = this.lapStart = 0;
+  this.v = this.EASY;
+  this.splits = ['-', '-', '-'];
+  this.pace = '7:30';
+  this.lastLap = '-';
+  const split = (m) => this.reduce ? this.fmtS(m / this.RACE) : '-';
+  this.setState({ still: this.reduce, racing: this.reduce, pace: this.reduce ? '4:13' : '7:30',
+    s1: split(100), s2: split(200), s3: split(300), lastLap: split(400) });
+  this.schedule();
+};
+this.motion.addEventListener('change', this.updateMotion);
+document.addEventListener('visibilitychange', this.schedule);
+if (!this.inView) {
+  this.observer = new IntersectionObserver(([entry]) => {
+    this.inView = entry.isIntersecting;
+    this.schedule();
+  });
+  this.observer.observe(this.dot.closest('.trk'));
 }
-const loop = (t) => { this.step(t); this.raf = requestAnimationFrame(loop); };
-this.raf = requestAnimationFrame(loop);
+this.updateMotion();
 }
-componentWillUnmount() { cancelAnimationFrame(this.raf); }
+componentWillUnmount() {
+  cancelAnimationFrame(this.raf);
+  this.observer?.disconnect();
+  this.motion.removeEventListener('change', this.updateMotion);
+  document.removeEventListener('visibilitychange', this.schedule);
+}
 step(t) {
 const dt = this.last ? Math.min(0.05, (t - this.last) / 1000) : 0;
 this.last = t;
 if (!dt) return;
-const target = this.racing() ? this.RACE : this.EASY;
-this.v += (target - this.v) * (1 - Math.exp(-dt / 0.6));
 const ds = this.v * this.C * dt, dts = this.C * dt, d0 = this.d, t0 = this.simT;
 this.d += ds; this.simT += dts;
 let changed = false;
@@ -57,23 +99,39 @@ changed = true;
 });
 if (this.d >= 400) this.d -= 400;
 this.place();
-if (t - this.paceAt > 150) { this.paceAt = t; const p = this.fmtMile(1609.34 / this.v); if (p !== (this.state && this.state.pace)) changed = true; this.pace = p; }
 if (changed) this.setState({ pace: this.pace, s1: this.splits[0], s2: this.splits[1], s3: this.splits[2], lastLap: this.lastLap });
 }
 renderVals() {
 const s = this.state || {};
 if (!this.dotRef) this.dotRef = (el) => { this.dot = el; if (el) this.place(); };
-const hint = s.still ? 'Even splits for a 4:13 mile. Motion is off because your device prefers reduced motion.'
-: s.racing ? 'Racing a lap at 4:13 mile pace' : 'Hover or tap the track to race a lap at 4:13 mile pace';
+const hint = s.still ? '4:13 mile pace · even splits for 400 m'
+  : s.paused ? 'Lap paused'
+  : s.racing ? (this.tapped ? '4:13 mile pace · tap to return to easy pace' : 'Racing at 4:13 mile pace') : 'Hover, tap or press Enter to race at 4:13 pace';
 return {
+still: !!s.still, canMove: !s.still, race: !!s.racing,
+trackLabel: s.still ? '400 m at 4:13 mile pace' : '400 m track. Toggle 4:13 mile pace.',
+pauseLabel: s.paused ? 'Resume' : 'Pause',
+pause: () => {
+  this.setState({ paused: !s.paused });
+  this.schedule();
+},
 dotRef: this.dotRef, hint: hint,
 pace: s.pace || '7:30', s1: s.s1 || '-', s2: s.s2 || '-', s3: s.s3 || '-', lastLap: s.lastLap || '-',
-pEnter: (e) => { if (e.pointerType === 'mouse') { this.hover = true; this.sync(); } },
-pLeave: (e) => { if (e.pointerType === 'mouse') { this.hover = false; this.sync(); } },
-pDown: (e) => { this.ptrAt = performance.now(); this.ptrType = e.pointerType; },
-click: () => { if (this.ptrType && this.ptrType !== 'mouse') { this.tapped = !this.tapped; this.sync(); } this.ptrType = null; },
-focus: () => { this.kb = performance.now() - (this.ptrAt || 0) > 600; this.sync(); },
-blur: () => { this.kb = false; this.tapped = false; this.sync(); }
+pEnter: (e) => { if (!this.reduce && !s.paused && e.pointerType === 'mouse') { this.hover = true; this.sync(); } },
+pLeave: () => {
+  if (!this.hover) return;
+  if (s.paused) this.tapped = true;
+  this.hover = false;
+  this.sync();
+},
+click: () => {
+  if (this.reduce) return;
+  this.tapped = !this.tapped;
+  this.hover = false;
+  this.sync();
+  this.forceUpdate();
+  if (s.paused) { this.setState({ paused: false }); this.schedule(); }
+}
 };
 }
 }

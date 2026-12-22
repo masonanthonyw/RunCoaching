@@ -1,6 +1,23 @@
 DC.define("training-plans", function (DCLogic) {
 var SITE_CONFIG = window.SITE_CONFIG || {};
 class Component extends DCLogic {
+linkedRace() {
+  const id = location.hash.slice(1).replace(/^preview-/, '');
+  return ['5k', '10k', 'half', 'marathon'].includes(id) ? id : null;
+}
+componentDidMount() {
+  this.selectLinked = () => {
+    const dist = this.linkedRace();
+    if (!dist) return;
+    this.setState({ dist });
+    if (location.hash.startsWith('#preview-')) {
+      document.getElementById('preview-' + dist)?.focus();
+    }
+  };
+  window.addEventListener('hashchange', this.selectLinked);
+  if (location.hash.startsWith('#preview-')) this.selectLinked();
+}
+componentWillUnmount() { window.removeEventListener('hashchange', this.selectLinked); }
 data() {
 const S = (m, t, l) => ({ m: m, t: t, l: l });
 return {
@@ -96,7 +113,7 @@ return { R: R, days: days };
 }
 renderVals() {
 const st = this.state || {};
-const dist = st.dist || 'marathon';
+const dist = st.dist || this.linkedRace() || 'marathon';
 const lvl = st.lvl || 'int';
 const DN = { '5k': '5K', '10k': '10K', half: 'Half Marathon', marathon: 'Marathon' };
 const DB = {
@@ -135,14 +152,18 @@ blocks.push(o);
 const total = R.wed + R.spd.m + R.thr.m + R.lng.m + (R.sun || 0) + (R.fri || 0);
 const runDays = 4 + (R.sun ? 1 : 0) + (R.fri ? 1 : 0);
 const dists = [['5k', '3.1 mi'], ['10k', '6.2 mi'], ['half', '13.1 mi'], ['marathon', '26.2 mi']].map((p) => ({
-name: DN[p[0]], sub: p[1] + ' · 16 weeks', cls: p[0] === dist ? 'pk pk-on' : 'pk', pressed: p[0] === dist,
-pick: () => this.setState({ dist: p[0] })
+key: p[0], name: DN[p[0]], sub: p[1] + ' · 16 weeks', cls: p[0] === dist ? 'pk pk-on' : 'pk', pressed: p[0] === dist,
+pick: () => {
+  this.setState({ dist: p[0] });
+  if (this.linkedRace()) history.replaceState(null, '', '#preview-' + p[0]);
+}
 }));
 const lvls = ['beg', 'int', 'adv'].map((k) => ({
 name: LN[k], cls: k === lvl ? 'lv lv-on' : 'lv', pressed: k === lvl,
 pick: () => this.setState({ lvl: k })
 }));
 return {
+store: SITE_CONFIG.finalSurgeUrl, noStore: !SITE_CONFIG.finalSurgeUrl,
 dists: dists, lvls: lvls, blocks: blocks,
 title: DN[dist] + ' · ' + LN[lvl], distBlurb: DB[dist], levelName: LN[lvl], levelBlurb: LB[lvl],
 miles: String(Math.round(total * 2) / 2), runDays: String(runDays), strN: String(strN), mobN: String(mobN)

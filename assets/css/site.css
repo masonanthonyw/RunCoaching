@@ -52,3 +52,67 @@ textarea.inp{min-height:140px;resize:vertical;line-height:1.5}
 /* static-site additions */
 dc-if,dc-for,.dc-host{display:contents}
 .nl[aria-current="page"]{border-bottom-color:#F2263B}
+
+/* Only the seven public documents opt into this layer. */
+.mwa-public .h2{font-size:clamp(36px,5.2vw,72px);line-height:1.04}
+.mwa-public .h1{line-height:1.02}
+.mwa-public :is(h1,h2,h3,.disp,.btn){overflow-wrap:anywhere}
+.mwa-public [id]{scroll-margin-top:24px}
+.mwa-public .text-link,.mwa-public .race-links a,.mwa-public .race-grid a{
+  text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.08em
+}
+.mwa-public .text-link:hover,.mwa-public .race-links a:hover,.mwa-public .race-grid a:hover{text-decoration-thickness:.14em}
+.mwa-public :is(a,button,input,textarea,select,summary,[tabindex]):focus-visible{
+  outline:3px solid #0B0B0C;outline-offset:3px;box-shadow:0 0 0 3px #fff,0 0 0 7px #fff
+}
+.mwa-public .skip-link,.mwa-public .visually-hidden{
+  position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap
+}
+.mwa-public .skip-link:focus{z-index:10;top:12px;left:12px;clip-path:none;width:auto;height:auto;padding:16px;background:#fff;color:#0B0B0C}
+.mwa-public .review-link{display:inline-block;margin:16px;font-weight:700}
+.mwa-public .race-links:not([hidden]){display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px}
+.mwa-public .race-links a{padding:12px 0;font-weight:700;color:#B30F23}
+.mwa-public .race-guide{max-width:1288px;margin:auto;padding:clamp(48px,6vw,84px) 24px}
+.mwa-public .race-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:24px;margin:32px 0}
+.mwa-public .race-grid>div{border-top:3px solid #D8132B}
+.mwa-public .race-guide h3{font-size:22px;margin:20px 0 8px}
+.mwa-public .race-guide p{max-width:68ch;color:#38383A;font-size:18px;line-height:1.55}
+.mwa-public .price-row>*{padding:18px 16px;font-size:17px;font-weight:700}
+.mwa-public .track-bar{display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:56px;margin-top:8px}
+.mwa-public .track-bar .hint{margin:0;line-height:1.45;letter-spacing:.01em}
+.mwa-public .motion-control{border:1px solid #D1D5DB;color:white;background:transparent;cursor:pointer;font:700 15px Barlow,system-ui,sans-serif;min-width:84px;min-height:44px}
+.mwa-public .motion-control:hover{background:#fff;color:#0B0B0C}
+.mwa-public .trk:disabled{cursor:default}
+.mwa-public .track-slot{min-height:clamp(285px,28vw,425px)}
+.mwa-public .offer-cards>div>div>div:nth-child(2){padding:clamp(22px,2.5vw,32px)!important;gap:18px!important}
+.mwa-public .offer-cards span.disp{font-size:clamp(52px,5vw,68px)!important}
+.mwa-public .offer-cards .btn{padding:10px 16px}
+.mwa-public .offer-cards>div>div{max-width:100%}
+.mwa-public .offer-cards>div{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){
+  .mwa-public .offer-cards>div{grid-template-columns:1fr;max-width:620px;margin:auto}
+  .mwa-public .offer-cards>div>div>div:first-child{padding-inline:22px!important}
+}
+@media(max-width:600px){
+  .mwa-public a[aria-label="Mason Watkins Athletics home"]{max-width:100%}
+  .mwa-public a[aria-label="Mason Watkins Athletics home"] img{max-width:100%;height:auto!important;width:248px!important}
+  .mwa-public nav:has(.nl){
+    width:100%;display:grid!important;grid-template-columns:auto auto auto;gap:8px 12px!important;
+    justify-content:space-between!important;align-items:center
+  }
+  .mwa-public nav .nl{text-align:center;padding:12px 0}
+  .mwa-public nav .btn{font-size:12px!important;min-height:44px!important;padding:8px 12px!important}
+  .mwa-public .nl{font-size:13px;letter-spacing:.06em}
+  .mwa-public .btn{max-width:100%;padding:12px 18px;letter-spacing:.09em}
+  .mwa-public .track-bar{min-height:70px}
+  .mwa-public .disp.h1{font-size:clamp(38px,11.5vw,52px)!important}
+  .mwa-public .race-links:not([hidden]){gap:0 16px}
+}
+@media(max-width:360px){
+  .mwa-public nav:has(.nl){gap:6px 8px!important}
+  .mwa-public nav .nl{font-size:12px}
+  .mwa-public nav .btn{font-size:11px!important;padding:7px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .mwa-public *,.mwa-public *::before,.mwa-public *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
