@@ -12,17 +12,11 @@
     if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); }
   });
 
-  /* Details Mason supplies in config.js */
-  if (C.email) {
-    const mail = () => make('a', { href: 'mailto:' + C.email, textContent: C.email });
-    $('[data-policy-email]')?.replaceChildren('Email me at ', mail(), '.');
-    const box = $('[data-email]');
-    if (box) { box.replaceChildren('Prefer email? Write to ', mail(), '.'); box.hidden = false; }
-  }
+  /* Details Mason supplies in config.js. The email address is already in the page. */
   const contact = $('[data-inquiry-off]');
-  if (contact && (C.email || C.inquiryFormEndpoint)) {
+  if (contact && C.inquiryFormEndpoint) {
     contact.hidden = true;
-    $('[data-contact-lead]').textContent = 'Tell me your goal race, when it is, and which days you can usually run. That’s enough for me to tell you which option fits.';
+    $('[data-email]').hidden = false;
   }
   const social = [['Instagram', C.instagramUrl], ['Strava', C.stravaUrl]].filter((s) => s[1]);
   if (social.length) {

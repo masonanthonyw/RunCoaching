@@ -1,6 +1,6 @@
 // Copy and structure for the core pages. Articles live in guides.mjs.
 import { RACES, LEVELS, week } from './plan-data.mjs';
-import { SERVICES, faqList, cta, offers, shiftWeek, track, guideList } from './layout.mjs';
+import { SERVICES, faqList, cta, offers, shiftWeek, track, guideList, EMAIL, mail } from './layout.mjs';
 
 const link = (href, text) => `<a href="${href}">${text}</a>`;
 const portrait = (extra) => `<img src="/assets/img/mason-watkins.webp" width="560" height="560" alt="Mason Watkins, arms crossed, in a racing singlet" ${extra}>`;
@@ -71,8 +71,8 @@ function plans() {
   const faq = [
     ['Is an app enough for me?', 'It might be. If you only need a schedule, a good app or my fixed plan can do the job, and apps can adapt to missed runs. Coaching is for when work, motivation or a big goal keeps getting in the way and you want a person to talk it through with.'],
     ['How quickly will you reply?', 'Discord is open all day, but I’m one person, so reply times vary. Weekly check-ins and scheduled calls are where the main decisions get made.'],
-    ['Can I pause?', `Yes. Email me at least 3 days before your next billing date to pause coaching and billing. See the ${link('/policies.html#pause', 'pause policy')}.`],
-    ['How do I cancel?', `Email me before your next billing date. There’s no minimum term. See the ${link('/policies.html#cancellation', 'cancellation terms')}.`],
+    ['Can I pause?', `Yes. Email ${mail()} at least 3 days before your next billing date to pause coaching and billing. See the ${link('/policies.html#pause', 'pause policy')}.`],
+    ['How do I cancel?', `Email ${mail()} before your next billing date. There’s no minimum term. See the ${link('/policies.html#cancellation', 'cancellation terms')}.`],
     ['What if something hurts?', 'Tell me, and stop if you feel pain that seems wrong. I can change your training, but I don’t diagnose or treat injuries. That’s a job for a doctor or physical therapist.'],
     ['Do you coach runners under 18?', 'Yes, with a parent or guardian’s agreement before the athlete completes the intake form.'],
   ];
@@ -154,7 +154,7 @@ function trainingPlans() {
   const races = Object.keys(RACES), levels = Object.keys(LEVELS);
   const faq = [
     ['Which level should I pick?', 'Beginner if you’re new to structured training or returning from a break. Intermediate if you run three to five days a week. Advanced if you race regularly and chase times.'],
-    ['Can the plan change after I buy it?', 'No. A fixed plan stays as written for all 16 weeks. You can ask me questions by email or through Final Surge, but weekly changes are part of monthly coaching.'],
+    ['Can the plan change after I buy it?', `No. A fixed plan stays as written for all 16 weeks. You can ask me questions at ${mail()} or through Final Surge, but weekly changes are part of monthly coaching.`],
     ['Is this the whole plan?', 'No. Each sample is one representative week from the build phase. Volume and intensity progress from week to week.'],
   ];
   const pick = (name, legend, opts, on) => `<fieldset><legend>${legend}</legend>${opts.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${v === on ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>`;
@@ -283,9 +283,9 @@ function contact() {
     title: 'Contact a Running Coach | Mason Watkins Athletics',
     description: 'Contact running coach Mason Watkins about online coaching or a 16-week training plan. See what to include about your goal race and weekly schedule.',
     body: `<section class="top"><div class="wrap"><h1><span class="h1-label">Contact Mason Watkins</span> <span class="display">Start with a question</span></h1>
-<p class="lead" data-contact-lead>Not sure which option fits, or whether you need a coach at all? The answers are probably here.</p></div></section>
+<p class="lead">Tell me your goal race, when it is, and which days you can usually run. That’s enough for me to tell you which option fits.</p></div></section>
 <section class="sec sec-tight"><div class="wrap split">
-<div><div data-inquiry-off><h2>Inquiries aren’t open yet</h2><p>I’m still setting up my public inbox, so I can’t take questions here today. The quick answers cover how coaching works, what it costs and how to start.</p></div>
+<div><div data-inquiry-off><h2>Email me</h2><p>Coaching questions, plan questions, and pausing or cancelling all come to ${mail()}.</p><p class="actions">${mail('Write an email').replace('<a ', '<a class="btn" ')}</p><p class="note">Leave out medical details. I only use your email to answer you. ${link('/policies.html#privacy', 'Privacy policy')}.</p></div>
 <form class="form" data-inquiry hidden novalidate>
 <h2>Coaching inquiry</h2><p>All fields are required. I’ll reply by email.</p>
 <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required data-msg="Enter your name.">
@@ -294,7 +294,7 @@ function contact() {
 <label for="f-msg">Your week and your question</label><textarea id="f-msg" name="message" rows="6" maxlength="3000" minlength="10" required aria-describedby="f-msg-h" data-msg="Add a sentence or two about your week or your question."></textarea><small id="f-msg-h">Which days can you run? What do you want help deciding? Leave out medical details.</small>
 <button class="btn" type="submit">Send inquiry</button><p class="form-status" role="status"></p>
 <p class="note">I only use this to answer you. ${link('/policies.html#privacy', 'Privacy policy')}.</p></form>
-<p data-email hidden></p></div>
+<p data-email hidden>Prefer email? Write to ${mail()}.</p></div>
 <nav class="answers" aria-label="Common questions"><h2>Quick answers</h2>${[
       ['/plans.html#compare', 'What’s the difference between the options?'], ['/plans.html#how-it-works', 'How does coaching start?'], ['/training-plans.html', 'What does a training week look like?'], ['/guides/running-coach-cost.html', 'Is a coach worth the money for me?'], ['/policies.html#pause', 'What if I need time off?'],
     ].map(([h, t]) => link(h, t)).join('')}</nav>
@@ -310,7 +310,7 @@ function policies() {
     title: 'Terms, Privacy, Refunds and Pausing | Mason Watkins Athletics',
     description: 'Read the Mason Watkins Athletics coaching terms: monthly billing, cancelling, refunds, pausing with 3 days’ notice, and how your information is handled.',
     body: `<section class="top"><div class="wrap"><h1 class="display">Terms and policies</h1>
-<p class="lead">Last updated December 22, 2026. <span data-policy-email>My public email address is coming soon. Current athletes can reply to an existing coaching email.</span></p></div></section>
+<p class="lead">Last updated December 22, 2026. Questions about any of this go to ${mail()}.</p></div></section>
 <div class="wrap sec sec-tight reading"><article class="prose">
 <h2 id="privacy">Privacy</h2>
 <h3>What I collect</h3><ul><li><b>Contact details:</b> name, email, phone, preferred contact method and age.</li><li><b>Running history:</b> years running, race PRs, current mileage, recent long runs and training consistency.</li><li><b>Training and tracker data from the last 4–8 weeks:</b> the platform you use, a profile or export link, and mileage, workouts, paces, and heart rate or power if you use them.</li><li><b>Schedule and lifestyle:</b> job type, daily demands, sleep and the time you have to train.</li><li><b>Injury, health and goal notes:</b> injuries and niggles, problem areas, strength and mobility habits, fueling notes, and your goal race and target.</li></ul>
@@ -318,15 +318,15 @@ function policies() {
 <h3>Who else handles it</h3><p>Only the services that make coaching work: Final Surge for your training calendar, Stripe for payments (your card details go to Stripe; I never see your full card number), the form service that delivers your intake answers to me, and the messaging apps you choose to use with me, such as email, Discord or WhatsApp.</p>
 <h3>Website analytics</h3><p>If this site uses Google Analytics, it asks you first. If you decline, analytics doesn’t load. Names, emails and anything you type into a form are never sent to analytics.</p><p data-consent hidden><button class="btn btn-line" type="button">Change analytics choice</button></p>
 <h3>How long it is kept</h3><p>Your information is kept only while you are being coached. When you stop being coached, I delete your intake answers, training data and notes. The only exception is payment and billing records that Stripe holds and that I am required to keep for tax purposes.</p>
-<h3>Your right to delete</h3><p>You can ask me to see, correct or delete your information at any time. Email me with your request. I’ll confirm once it’s done.</p>
+<h3>Your right to delete</h3><p>You can ask me to see, correct or delete your information at any time. Email ${mail()} with your request. I’ll confirm once it’s done.</p>
 <h3>Athletes under 18</h3><p>A parent or guardian must agree before an athlete under 18 completes the intake form.</p>
 <h2 id="terms">Coaching terms</h2>
 <h3>Billing and renewal</h3><p>Full Coaching costs $59.99 per month (USD). 1:1 Premium costs $89.99 per month (USD).</p><p>Coaching is a month-to-month arrangement, with no joining or lock-in fees. Your plan renews automatically each month until you pause or cancel.</p><p>Training Plans are one-time purchases of a 16-week plan, bought through Final Surge and delivered on your Final Surge calendar. Plans are followed as written and are not changed after purchase. You can reach out by email or through Final Surge with any questions.</p>
 <h3>Starting your program</h3><p>After you sign up, complete the athlete intake form. I’ll deliver your custom plan within 48 hours of receiving the completed form. We’ll review the plan on a kickoff call and agree on your training start date.</p>
 <h3>Health and safety</h3><p>Running and exercise carry a risk of injury. Check with a doctor before starting any training program, especially if you have a medical condition or have been inactive.</p><p>Coaching provided here is not medical advice. Stop training and seek medical help if you feel pain, dizziness or anything that seems wrong.</p>
-<h2 id="cancellation">Cancelling</h2><p>Coaching is month-to-month with no lock-in. To cancel, email me before your next billing date.</p>
-<h2 id="refunds">Refunds</h2><p>Refunds are handled case by case, at my discretion.</p><ul><li>If half of the billing month has already passed, a refund generally is not issued.</li><li>If a payment was made by accident, or you ask within a day or two of paying, a refund may be issued depending on the situation.</li></ul><p>To ask for a refund, email me with your name, the date you paid and what happened.</p>
-<h2 id="pause">Pausing</h2><p>Programs are flexible and can be paused if you need some time off.</p><ul><li>To pause coaching and billing, email me <b>at least 3 days before your next billing date</b>.</li><li>Include a brief reason explaining the issue or situation, such as injury, illness, travel or a busy stretch at work, so I understand what is going on.</li></ul><p>When you are ready to start again, email me and we will pick your training back up.</p>
+<h2 id="cancellation">Cancelling</h2><p>Coaching is month-to-month with no lock-in. To cancel, email ${mail()} before your next billing date.</p>
+<h2 id="refunds">Refunds</h2><p>Refunds are handled case by case, at my discretion.</p><ul><li>If half of the billing month has already passed, a refund generally is not issued.</li><li>If a payment was made by accident, or you ask within a day or two of paying, a refund may be issued depending on the situation.</li></ul><p>To ask for a refund, email ${mail()} with your name, the date you paid and what happened.</p>
+<h2 id="pause">Pausing</h2><p>Programs are flexible and can be paused if you need some time off.</p><ul><li>To pause coaching and billing, email ${mail()} <b>at least 3 days before your next billing date</b>.</li><li>Include a brief reason explaining the issue or situation, such as injury, illness, travel or a busy stretch at work, so I understand what is going on.</li></ul><p>When you are ready to start again, email me and we will pick your training back up.</p>
 </article><aside><nav class="toc" aria-label="Policies on this page"><h2>On this page</h2>${sections.map(([id, t]) => link('#' + id, t)).join('')}</nav></aside></div>`,
   };
 }

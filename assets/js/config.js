@@ -1,7 +1,7 @@
 /* Site settings. Fill these in on GitHub (open this file, click the pencil, edit, commit).
    Leave a value as '' until you have it: the site keeps working with placeholders. */
 window.SITE_CONFIG = {
-  email: '',                      // your contact email, e.g. 'mason@example.com'
+  email: 'masonwatkinsathletics@gmail.com',                      // public contact email
   finalSurgeUrl: '',              // your Final Surge store (Training Plans "Buy" buttons)
   fullCoachingPaymentLink: '',    // Stripe Payment Link for Full Coaching, $59.99/month
   premiumPaymentLink: '',         // Stripe Payment Link for 1:1 Premium, $89.99/month

@@ -3,7 +3,7 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { SITE, shell, article, crumbs, guideList } from './layout.mjs';
+import { SITE, shell, article, crumbs, guideList, EMAIL } from './layout.mjs';
 import { guides as drafts } from './guides.mjs';
 import { pages } from './pages.mjs';
 
@@ -58,7 +58,7 @@ for (const p of all) {
   assert(!/undefined|\[object|NaN|\$\{/.test(h), `${p.url}: template leak`);
   if (!p.noindex) assert(p.title.length <= 70 && p.description.length >= 110 && p.description.length <= 165, `${p.url}: title ${p.title.length}, description ${p.description.length}`);
   for (const [, href] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (/^https:/.test(href)) continue;
+    if (/^https:/.test(href) || href === `mailto:${EMAIL}`) continue;
     const [path, hash] = href.split('#');
     const target = path || p.url;
     if (DEFERRED.includes(target)) continue;

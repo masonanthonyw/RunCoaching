@@ -1,5 +1,8 @@
 // Shared page shell and components. Every public page is generated from here.
 export const SITE = 'https://masonwatkinsathletics.com';
+// Also set as `email` in assets/js/config.js, which the checkout and intake pages read.
+export const EMAIL = 'masonwatkinsathletics@gmail.com';
+export const mail = (text = EMAIL) => `<a href="mailto:${EMAIL}" data-ev="email_click">${text}</a>`;
 const ORG = `${SITE}/#organization`;
 const MASON = `${SITE}/#mason-watkins`;
 
@@ -33,13 +36,13 @@ const footer = `<footer class="foot"><div class="wrap">
 <div><img src="/assets/img/logo-horizontal-dark.svg" width="631" height="97" alt="Mason Watkins Athletics" loading="lazy"><p>Online running coaching and 16-week training plans, 5K to marathon.</p><p data-social hidden></p></div>
 <nav aria-label="Coaching"><h2>Coaching</h2><a href="/plans.html">Coaching and pricing</a><a href="/training-plans.html">Training plans</a><a href="/plans.html#how-it-works">How it starts</a><a href="/results.html">Athlete reviews</a></nav>
 <nav aria-label="Guides"><h2>Guides</h2><a href="/guides/running-coach-cost.html">What a coach costs</a><a href="/guides/running-around-shift-work.html">Training around shifts</a><a href="/guides/sub-3-marathon.html">Sub-3 readiness</a><a href="/guides/threshold-running.html">Threshold effort</a></nav>
-<nav aria-label="Company"><h2>Company</h2><a href="/about.html">About Mason</a><a href="/contact.html">Contact</a><a href="/policies.html#privacy">Privacy</a><a href="/policies.html">Terms and policies</a></nav>
+<nav aria-label="Company"><h2>Company</h2><a href="/about.html">About Mason</a><a href="/contact.html">Contact</a>${mail()}<a href="/policies.html#privacy">Privacy</a><a href="/policies.html">Terms and policies</a></nav>
 </div>
 <p class="foot-legal">© 2026 Mason Watkins Athletics</p>
 </div></footer>`;
 
 const identity = [
-  { '@type': 'Organization', '@id': ORG, name: 'Mason Watkins Athletics', url: `${SITE}/`, logo: `${SITE}/assets/img/icon.png`, description: 'Online running coaching and 16-week training plans from 5K to marathon.', founder: { '@id': MASON } },
+  { '@type': 'Organization', '@id': ORG, name: 'Mason Watkins Athletics', url: `${SITE}/`, logo: `${SITE}/assets/img/icon.png`, description: 'Online running coaching and 16-week training plans from 5K to marathon.', email: EMAIL, founder: { '@id': MASON } },
   { '@type': 'Person', '@id': MASON, name: 'Mason Watkins', jobTitle: 'Running coach', url: `${SITE}/about.html`, image: `${SITE}/assets/img/mason-watkins.webp`, worksFor: { '@id': ORG }, knowsAbout: ['Distance running', 'Marathon training', 'Threshold training', 'Strength training for runners'] },
 ];
 

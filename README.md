@@ -86,4 +86,5 @@ Never put a Stripe secret key in this repo: it is public. Hiding the form in the
 `checkout-premium.html`, `checkout-full.html` and `intake.html` are not part of the build. They still use `assets/css/site.css`, `layout.js` and `dc-lite.js`, so keep those files.
 
 - Confirm cancellation timing and the 48-hour plan promise before release.
-- Add the public email, inquiry endpoint, store and verified social profiles before promoting the site.
+- The public email is set twice: `EMAIL` in `src/layout.mjs` for public pages, and `email` in `assets/js/config.js` for checkout and intake.
+- Add the inquiry endpoint, store and verified social profiles before promoting the site.

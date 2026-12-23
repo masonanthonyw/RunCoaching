@@ -370,3 +370,4 @@ html:not(.js) .picker{display:none}
   .head,.foot,.guide aside,.guide+section,.print,.skip,.consent,.face{display:none!important}
   body{font-size:11pt}.guide h1{font-size:24pt}.prose{font-size:11pt}.sheet{background:none;padding:0}
 }
+a[href^="mailto:"]{overflow-wrap:anywhere}
