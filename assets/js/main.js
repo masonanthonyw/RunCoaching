@@ -24,13 +24,6 @@
     box.append(...social.map(([textContent, href]) => make('a', { textContent, href, rel: 'me' })));
     box.hidden = false;
   }
-  if (C.finalSurgeUrl) $('[data-store-soon]')?.remove();
-  const store = $('[data-store]');
-  if (store && C.finalSurgeUrl) {
-    Object.assign(store, { href: C.finalSurgeUrl, textContent: 'Buy on Final Surge' });
-    store.dataset.ev = 'plan_store_click';
-    $('[data-store-text]').textContent = 'A fixed plan is a one-time purchase from my Final Surge store. It lands on your calendar and stays as written.';
-  }
 
   /* Training plan picker. All 12 weeks are in the page. This shows one at a time. */
   const picker = $('[data-picker]');

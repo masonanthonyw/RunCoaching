@@ -19,7 +19,7 @@ ${ticks(t.features)}
 <button class="btn" type="submit" data-ev="begin_checkout" data-tier="${t.tier}" data-place="checkout">Pay and start coaching</button>
 <p>By subscribing, you authorize Mason Watkins Athletics to charge you according to <a href="/policies.html#terms">terms</a> until you cancel.</p>
 <p class="fine">You must cancel at least 3 days before your next billing cycle.</p>
-<p class="next">Stripe takes your payment securely. The intake form opens right after, and your plan is on Final Surge within 48 hours of me receiving it. Questions first? Email ${mail()}.</p>
+<p class="next">Stripe takes your payment securely. The intake form opens right after, and I email your plan within 48 hours of receiving it. Questions first? Email ${mail()}.</p>
 </form></div></section>`,
 });
 

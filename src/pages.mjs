@@ -15,8 +15,8 @@ function home(guides) {
     ['Do I need to be fast?', 'No. I coach every level, from a first 5K to experienced marathoners chasing a time.'],
     ['Is there a contract?', 'No. Coaching runs month to month, with no joining fee and no lock-in.'],
     ['How do I start?', `Choose Full Coaching or 1:1 Premium, then complete the intake form. I build your plan within 48 hours of receiving it. ${link('/plans.html#how-it-works', 'See each step')}.`],
-    ['What if I only want a plan?', `A fixed 16-week plan is a one-time purchase, sold through my Final Surge store once it opens. It stays as written, so it suits runners who can move sessions around on their own. ${link('/training-plans.html', 'Preview the weeks')}.`],
-    ['Where does my training live?', 'On Final Surge, on web and mobile. You see each workout on your calendar and log how it went.'],
+    ['What if I only want a plan?', `A fixed 16-week plan is a one-time purchase that comes as a PDF. They aren’t on sale yet. The plan stays as written, so it suits runners who can move sessions around on their own. ${link('/training-plans.html', 'Preview the weeks')}.`],
+    ['Where does my training live?', 'I email your plan to you, with the effort to aim for on every run. You tell me how it went at your weekly check-in, or on Discord any time.'],
   ];
   return {
     url: '/', file: 'index.html', faq,
@@ -85,7 +85,7 @@ function plans() {
     ['Strength and mobility', 'In the plan', 'Yes', 'Yes'],
     ['Race-day strategy', 'No', 'Yes', 'Yes'],
     ['Form and gear feedback', 'No', 'No', 'Yes'],
-    ['Where to ask questions', 'Email, Final Surge', 'Discord', 'Discord, WhatsApp'],
+    ['Where to ask questions', 'Email', 'Discord', 'Discord, WhatsApp'],
   ];
   return {
     url: '/plans.html', file: 'plans.html', faq,
@@ -99,7 +99,7 @@ function plans() {
 
 <section class="sec mist"><div class="wrap">
 <div class="intro"><h2>What happens every week</h2><p>The plan is the starting point. This is the part you pay a coach for.</p></div>
-<ol class="steps"><li><h3>You run and log it</h3><p>Workouts sit on your Final Surge calendar with the effort to aim for. You note how each one felt.</p></li>
+<ol class="steps"><li><h3>You run and note it</h3><p>Your plan gives each workout an effort to aim for. You note how each one felt.</p></li>
 <li><h3>You check in</h3><p>Tell me what changed: sleep, shifts, sore legs, a trip. A few honest lines are enough.</p></li>
 <li><h3>I adjust what’s next</h3><p>I compare the week you planned with the week you had, then keep, shrink, move or drop sessions.</p></li>
 <li><h3>We talk it through</h3><p>Once a month on Full Coaching, every week on 1:1 Premium.</p></li></ol>
@@ -117,7 +117,7 @@ function plans() {
 <div class="intro"><h2>From sign-up to first run</h2></div>
 <ol class="steps"><li><h3>Choose monthly coaching</h3><p>Full Coaching for a monthly video call, or 1:1 Premium for a weekly one.</p></li>
 <li><h3>Fill in the intake form</h3><p>Your running background, your schedule and your goals, in detail.</p></li>
-<li><h3>Get your plan</h3><p>It’s on Final Surge within 48 hours of me receiving your completed form.</p></li>
+<li><h3>Get your plan</h3><p>I email it to you within 48 hours of receiving your completed form.</p></li>
 <li><h3>Kickoff call</h3><p>We walk through your first training block and agree on a start date.</p></li></ol>
 </div></section>
 
@@ -154,7 +154,7 @@ function trainingPlans() {
   const races = Object.keys(RACES), levels = Object.keys(LEVELS);
   const faq = [
     ['Which level should I pick?', 'Beginner if you’re new to structured training or returning from a break. Intermediate if you run three to five days a week. Advanced if you race regularly and chase times.'],
-    ['Can the plan change after I buy it?', `No. A fixed plan stays as written for all 16 weeks. You can ask me questions at ${mail()} or through Final Surge, but weekly changes are part of monthly coaching.`],
+    ['Can the plan change after I buy it?', `No. A fixed plan stays as written for all 16 weeks. You can ask me questions at ${mail()}, but weekly changes are part of monthly coaching.`],
     ['Is this the whole plan?', 'No. Each sample is one representative week from the build phase. Volume and intensity progress from week to week.'],
   ];
   const pick = (name, legend, opts, on) => `<fieldset><legend>${legend}</legend>${opts.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${v === on ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>`;
@@ -167,9 +167,9 @@ function trainingPlans() {
   return {
     url: '/training-plans.html', file: 'training-plans.html', faq,
     title: '5K to Marathon 16-Week Training Plans | Mason Watkins Athletics',
-    description: 'Preview 16-week 5K, 10K, half marathon and marathon training plans on Final Surge. See a full sample week for beginner, intermediate and advanced runners.',
+    description: 'Preview 16-week 5K, 10K, half marathon and marathon training plans. See a full sample week for beginner, intermediate and advanced runners.',
     body: `<section class="top"><div class="wrap"><h1><span class="h1-label">16-week running training plans, 5K to marathon</span> <span class="display">See the week before you commit</span></h1>
-<p class="lead">These are fixed schedules on your Final Surge calendar. Pick a race and a level to see every session in a typical week. If you want me to revise your training each week, ${link('/plans.html#compare', 'compare monthly coaching')}.</p></div></section>
+<p class="lead">These are fixed schedules you follow on your own. Pick a race and a level to see every session in a typical week. If you want me to revise your training each week, ${link('/plans.html#compare', 'compare monthly coaching')}.</p></div></section>
 
 <section class="sec sec-tight" id="sample"><div class="wrap">
 <h2 class="vh">Sample training week</h2>
@@ -179,8 +179,8 @@ ${races.map((r) => `<div class="race${r === 'marathon' ? ' on' : ''}" id="previe
 </div></section>
 
 <section class="sec ink"><div class="wrap split">
-<div><h2>Get the full 16 weeks</h2><p data-store-text>Fixed plans will be sold once through my Final Surge store. The store isn’t open yet, so monthly coaching is the way to start training with me today.</p>
-<p class="actions"><a class="btn" href="/plans.html#compare" data-store data-ev="compare_coaching" data-place="plans-store">Compare weekly coaching</a></p></div>
+<div><h2>Get the full 16 weeks</h2><p>Each fixed plan will be a one-time purchase that comes as a PDF. They aren’t on sale yet, so monthly coaching is the way to start training with me today.</p>
+<p class="actions"><a class="btn" href="/plans.html#compare" data-ev="compare_coaching" data-place="plans-store">Compare weekly coaching</a></p></div>
 <form class="count" data-countdown><h3>When would week one start?</h3><label for="race-date">Your race date</label><input type="date" id="race-date" required><button class="btn btn-light" type="submit">Count back 16 weeks</button><output for="race-date" aria-live="polite"></output>
 <noscript><p>Count back 15 weeks from the Monday of race week.</p></noscript></form>
 </div></section>
@@ -198,7 +198,7 @@ ${races.map((r) => `<div class="race${r === 'marathon' ? ' on' : ''}" id="previe
 
 <section class="sec"><div class="wrap split">
 <div id="threshold"><h2>What does threshold effort feel like?</h2><p>Think of a controlled 7 out of 10. You can say a few words between breaths. If you’re sprinting to finish each repeat, ease back. In these plans, effort guides the workout.</p><p>${link('/guides/threshold-running.html', 'Read the threshold guide')}</p></div>
-<div id="final-surge"><h2>How does Final Surge work?</h2><p>Open the day’s workout on your calendar, check the effort and distance, then log how it went. The athlete account is free.</p></div>
+<div id="delivery"><h2>How will I get my plan?</h2><p>A fixed plan comes as a PDF you can keep on your phone or print. It lists every workout for all 16 weeks, with the distance and the effort to aim for.</p></div>
 </div></section>
 
 <section class="sec sec-top0" id="faq"><div class="wrap split-list"><h2>Plan questions</h2>${faqList(faq)}</div></section>`,
@@ -233,7 +233,7 @@ function about() {
 <div><h3>Every hard day has a reason</h3><p>You should be able to say what a session is for in one sentence. If you can’t, I haven’t explained it well enough.</p></div>
 <div><h3>Effort first, pace second</h3><p>Recent races and how sessions feel set your paces. ${link('/guides/threshold-running.html', 'Here’s how that works for threshold')}.</p></div>
 <div><h3>Steady months beat heroic weeks</h3><p>I’d rather you finish a week able to repeat it than finish it wrecked.</p></div>
-<div><h3>Strength is part of running</h3><p>Lifting and mobility go on the calendar next to your runs.</p></div>
+<div><h3>Strength is part of running</h3><p>Lifting and mobility go in the plan next to your runs.</p></div>
 <div><h3>I know where my job ends</h3><p>I’m a coach. I don’t diagnose injuries, prescribe diets or promise a finishing time. When something is beyond my role, I’ll say so.</p></div>
 </div></div></section>
 
@@ -315,13 +315,13 @@ function policies() {
 <h2 id="privacy">Privacy</h2>
 <h3>What I collect</h3><ul><li><b>Contact details:</b> name, email, phone, preferred contact method and age.</li><li><b>Running history:</b> years running, race PRs, current mileage, recent long runs and training consistency.</li><li><b>Training and tracker data from the last 4–8 weeks:</b> the platform you use, a profile or export link, and mileage, workouts, paces, and heart rate or power if you use them.</li><li><b>Schedule and lifestyle:</b> job type, daily demands, sleep and the time you have to train.</li><li><b>Injury, health and goal notes:</b> injuries and niggles, problem areas, strength and mobility habits, fueling notes, and your goal race and target.</li></ul>
 <h3>How it is used</h3><p>Only to coach you: to build and adjust your plan and to communicate with you. It is never sold and never shared publicly.</p>
-<h3>Who else handles it</h3><p>Only the services that make coaching work: Final Surge for your training calendar, Stripe for payments (your card details go to Stripe; I never see your full card number), the form service that delivers your intake answers to me, and the messaging apps you choose to use with me, such as email, Discord or WhatsApp.</p>
+<h3>Who else handles it</h3><p>Only the services that make coaching work: Stripe for payments (your card details go to Stripe; I never see your full card number), the form service that delivers your intake answers to me, and the messaging apps you choose to use with me, such as email, Discord or WhatsApp.</p>
 <h3>Website analytics</h3><p>If this site uses Google Analytics, it asks you first. If you decline, analytics doesn’t load. Names, emails and anything you type into a form are never sent to analytics.</p><p data-consent hidden><button class="btn btn-line" type="button">Change analytics choice</button></p>
 <h3>How long it is kept</h3><p>Your information is kept only while you are being coached. When you stop being coached, I delete your intake answers, training data and notes. The only exception is payment and billing records that Stripe holds and that I am required to keep for tax purposes.</p>
 <h3>Your right to delete</h3><p>You can ask me to see, correct or delete your information at any time. Email ${mail()} with your request. I’ll confirm once it’s done.</p>
 <h3>Athletes under 18</h3><p>A parent or guardian must agree before an athlete under 18 completes the intake form.</p>
 <h2 id="terms">Coaching terms</h2>
-<h3>Billing and renewal</h3><p>Full Coaching costs $79 per month (USD). 1:1 Premium costs $139 per month (USD).</p><p>Coaching is a month-to-month arrangement, with no joining or lock-in fees. Your plan renews automatically each month until you pause or cancel.</p><p>Training Plans are one-time purchases of a 16-week plan, bought through Final Surge and delivered on your Final Surge calendar. Plans are followed as written and are not changed after purchase. You can reach out by email or through Final Surge with any questions.</p>
+<h3>Billing and renewal</h3><p>Full Coaching costs $79 per month (USD). 1:1 Premium costs $139 per month (USD).</p><p>Coaching is a month-to-month arrangement, with no joining or lock-in fees. Your plan renews automatically each month until you pause or cancel.</p><p>Training Plans are one-time purchases of a 16-week plan, delivered as a PDF by email. Plans are followed as written and are not changed after purchase. You can reach out by email with any questions.</p>
 <h3>Starting your program</h3><p>After you sign up, complete the athlete intake form. I’ll deliver your custom plan within 48 hours of receiving the completed form. We’ll review the plan on a kickoff call and agree on your training start date.</p>
 <h3>Health and safety</h3><p>Running and exercise carry a risk of injury. Check with a doctor before starting any training program, especially if you have a medical condition or have been inactive.</p><p>Coaching provided here is not medical advice. Stop training and seek medical help if you feel pain, dizziness or anything that seems wrong.</p>
 <h2 id="cancellation">Cancelling</h2><p>Coaching is month-to-month with no lock-in. To cancel, email ${mail()} <b>at least 3 days before your next billing date</b>.</p>

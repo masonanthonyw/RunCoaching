@@ -30,11 +30,10 @@ Google Analytics 4 is off. Paste the Measurement ID into `GA4_ID` at the top of 
 
 ## Fill in your settings: `assets/js/config.js`
 
-The store, inquiry form and social links live in this file. Open it on GitHub, click the pencil, edit, and commit. Public inquiries, store and social links stay inactive until configured.
+The inquiry form and social links live in this file. Open it on GitHub, click the pencil, edit, and commit. Public inquiries and social links stay inactive until configured.
 
 | Setting | What it does |
 |---|---|
-| `finalSurgeUrl` | "Buy on Final Surge" buttons |
 | `inquiryFormEndpoint` | Where the Contact form sends (a Formspree form URL works as-is) |
 | `instagramUrl`, `stravaUrl` | Social links in the footer |
 

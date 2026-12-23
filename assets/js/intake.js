@@ -80,7 +80,7 @@
       if (!res.ok) throw new Error('Form service answered ' + res.status);
       try { localStorage.removeItem(KEY); } catch { /* nothing stored */ }
       $('[data-intake]').remove();
-      say(`Thank you, ${data.get('fullName').trim().split(/\s+/)[0]}`, 'I have your intake. I’ll build your custom plan and deliver it on Final Surge within 48 hours, then we’ll get on a kickoff call to walk through the first block.');
+      say(`Thank you, ${data.get('fullName').trim().split(/\s+/)[0]}`, 'I have your intake. I’ll build your custom plan and email it to you within 48 hours, then we’ll get on a kickoff call to walk through the first block.');
       scrollTo(0, 0);
     } catch (err) {
       console.error('Intake did not send:', err.message); // never log the answers

@@ -59,7 +59,7 @@ export const TIERS = [
   {
     id: 'full-coaching', tier: 'full', name: 'Full Coaching', price: 79, checkout: '/checkout-full.html', pay: 'https://buy.stripe.com/5kQ9AL1Wj20Jde619X4F205',
     who: 'For runners who can put their week into a written check-in.',
-    features: ['Custom plan on your Final Surge calendar', 'Weekly check-in and plan adjustments', 'Monthly video call', '24/7 Discord access for questions (reply times vary)', 'Strength and mobility routines', 'Race-day strategy'],
+    features: ['Custom plan built around your week', 'Weekly check-in and plan adjustments', 'Monthly video call', '24/7 Discord access for questions (reply times vary)', 'Strength and mobility routines', 'Race-day strategy'],
   },
   {
     id: 'premium-coaching', tier: 'premium', name: '1:1 Premium', price: 139, checkout: '/checkout-premium.html', pay: 'https://buy.stripe.com/9B628jcAX0WF1vobOB4F206',
@@ -138,7 +138,7 @@ ${TIERS.map((t) => `<article id="${t.id}"${t.tier === 'premium' ? ' class="is-pr
 <p>${t.who}</p>
 ${ticks(t.features)}
 <a class="btn${t.tier === 'premium' ? '' : ' btn-line'}" href="${t.checkout}" data-ev="select_offer" data-tier="${t.tier}" data-place="${place}">Start ${t.name}</a></article>`).join('\n')}
-<article class="is-fixed"><div><h3>16-week training plan</h3><p>Happy to manage your own week? Buy a fixed schedule once and follow it as written. Beginner, intermediate and advanced, 5K to marathon. Prices vary by plan. <span data-store-soon>The store isn’t open yet, but you can read the sample weeks now.</span></p></div>
+<article class="is-fixed"><div><h3>16-week training plan</h3><p>Happy to manage your own week? Buy a fixed schedule once and follow it as written. Beginner, intermediate and advanced, 5K to marathon. Prices vary by plan. They aren’t on sale yet, but you can read the sample weeks now.</p></div>
 <a class="btn btn-line" href="/training-plans.html" data-ev="select_offer" data-tier="fixed" data-place="${place}">See sample weeks</a></article>
 </div>`;
 
