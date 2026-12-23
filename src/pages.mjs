@@ -153,7 +153,7 @@ ${extra.map((b) => `<details><summary>${b.title} <span>${b.meta}</span></summary
 function trainingPlans() {
   const races = Object.keys(RACES), levels = Object.keys(LEVELS);
   const faq = [
-    ['Which level should I pick?', 'Beginner if you’re new to structured training or returning from a break. Intermediate if you already run four or five days a week. Advanced if you race regularly and chase times.'],
+    ['Which level should I pick?', 'Beginner if you’re new to structured training or returning from a break. Intermediate if you run three to five days a week. Advanced if you race regularly and chase times.'],
     ['Can the plan change after I buy it?', 'No. A fixed plan stays as written for all 16 weeks. You can ask me questions by email or through Final Surge, but weekly changes are part of monthly coaching.'],
     ['Is this the whole plan?', 'No. Each sample is one representative week from the build phase. Volume and intensity progress from week to week.'],
   ];
@@ -161,7 +161,7 @@ function trainingPlans() {
   const detail = {
     '5k': ['Short intervals give you practice running fast while staying relaxed. The easy days help you recover for the next session, so they stay easy.'],
     '10k': ['Longer repetitions help you settle into a hard, repeatable rhythm. The last rep should feel as controlled as the first.', link('/guides/threshold-running.html', 'How a threshold run should feel')],
-    half: ['At intermediate and advanced level, long runs finish at race effort, so you learn what it feels like when your legs are tired.', link('/guides/running-around-shift-work.html', 'Fitting half marathon work around shifts')],
+    half: ['At intermediate and advanced level, you practice holding race effort late in a long run, and learn what that pace feels like when your legs are tired.', link('/guides/running-around-shift-work.html', 'Fitting half marathon work around shifts')],
     marathon: ['Long runs rehearse your fueling and pacing. Start patiently so you have something left for the final miles.', link('/guides/sub-3-marathon.html', 'Check your sub-3 marathon readiness')],
   };
   return {
