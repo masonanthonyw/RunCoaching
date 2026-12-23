@@ -6,10 +6,10 @@ window.SITE_CONFIG = {
   fullCoachingPaymentLink: '',    // Stripe Payment Link for Full Coaching, $59.99/month
   premiumPaymentLink: '',         // Stripe Payment Link for 1:1 Premium, $89.99/month
   inquiryFormEndpoint: '',        // Formspree or Web3Forms URL for the Contact page form
-  intakeFormEndpoint: '',         // where Athlete Intake answers are sent (Formspree, Web3Forms or your server)
+  intakeFormEndpoint: '/',         // where Athlete Intake answers are sent ('/' = Netlify Forms)
   stripeCheckoutUrl: '',          // "Complete checkout" button on the locked intake page (empty = Coaching plans page)
-  paymentVerifyEndpoint: '',      // your server function that confirms a Stripe checkout is paid (see README)
-  intakeTestMode: true,           // TEST ONLY: shows "Preview unlocked form". Set to false before launch.
+  paymentVerifyEndpoint: '/.netlify/functions/verify-payment',      // your server function that confirms a Stripe checkout is paid (see README)
+  intakeTestMode: false,          // TEST ONLY: shows "Preview unlocked form". Set to false before launch.
   instagramUrl: '',
   stravaUrl: '',
   videoUrl: ''                    // YouTube or Facebook page

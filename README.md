@@ -53,7 +53,7 @@ All links, emails and form connections live in this one file. Open it on GitHub,
 
 ### Forms (Formspree)
 
-Create a form at formspree.io, copy its endpoint (`https://formspree.io/f/...`), and paste it into `inquiryFormEndpoint` (and a second form into `intakeFormEndpoint`). The public inquiry form stays hidden until connected.
+Contact form: create one at formspree.io and paste its endpoint into `inquiryFormEndpoint`. It stays hidden until connected. Intake form: answers go to Netlify Forms. Form detection must be on in Netlify, and answers marked as spam send no email, so check the spam list if a paid client says they submitted.
 
 ### Stripe and the locked intake form
 
@@ -61,22 +61,8 @@ Create a form at formspree.io, copy its endpoint (`https://formspree.io/f/...`),
 
 1. Create Payment Links for Full Coaching ($59.99/month) and 1:1 Premium ($89.99/month) and paste them into `config.js`.
 2. In each Payment Link, set the after-payment redirect to
-   `https://masonanthonyw.github.io/RunCoaching/intake.html?session_id={CHECKOUT_SESSION_ID}`
-3. Host a small server function (Netlify, Vercel or Cloudflare; GitHub Pages cannot run server code). It looks the session up with your Stripe **secret** key and answers `{"paid": true}` only when `payment_status` is `"paid"`. Put its URL in `paymentVerifyEndpoint`. Example (Netlify, Node):
-
-   ```js
-   const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
-   exports.handler = async (event) => {
-     const headers = { 'Access-Control-Allow-Origin': 'https://masonanthonyw.github.io', 'Content-Type': 'application/json' };
-     try {
-       const s = await stripe.checkout.sessions.retrieve(event.queryStringParameters.session_id);
-       return { statusCode: 200, headers, body: JSON.stringify({ paid: s.payment_status === 'paid' }) };
-     } catch (e) {
-       return { statusCode: 200, headers, body: JSON.stringify({ paid: false }) };
-     }
-   };
-   ```
-
+   `https://masonwatkinsathletics.com/intake.html?session_id={CHECKOUT_SESSION_ID}`. Keep Managed Payments off: it excludes live coaching and adds 3.5%.
+3. `netlify/functions/verify-payment.mjs` looks the session up in Stripe and answers `{"paid": true}` only when `payment_status` is `"paid"`. It needs `STRIPE_SECRET_KEY` in Netlify's environment variables: use a restricted key that can only read Checkout Sessions. Test it with `node --test src/verify-payment.test.mjs`.
 4. Set `intakeTestMode: false`.
 
 Never put a Stripe secret key in this repo: it is public. Hiding the form in the browser is not security on its own, so the server that receives intake answers should check the `session_id` sent with them too.

@@ -11,8 +11,8 @@ const STRIPE_CHECKOUT_URL = SITE_CONFIG.stripeCheckoutUrl || 'plans.html';
 //    Webhook note: on the server, also handle checkout.session.completed, invoice.paid and
 //    customer.subscription.deleted so access follows the subscription.
 const VERIFY_ENDPOINT = SITE_CONFIG.paymentVerifyEndpoint || '';
-// 3. INTAKE_ENDPOINT: where answers go (Formspree, Web3Forms or your server). Answers are sent with session_id,
-//    and the server should verify it again: hiding a form in the browser is not security on its own.
+// 3. INTAKE_ENDPOINT: where answers go. '/' is Netlify Forms. Answers are sent with session_id, so each one
+//    can be matched to its Stripe checkout: hiding a form in the browser is not security on its own.
 const INTAKE_ENDPOINT = SITE_CONFIG.intakeFormEndpoint || '';
 // TEST / DEV ONLY: shows a "Preview unlocked form" button so you can try the form before Stripe is live.
 // Set intakeTestMode to false in config.js before launch.
@@ -67,8 +67,9 @@ async send(v) {
 if (!INTAKE_ENDPOINT) { await new Promise((r) => setTimeout(r, 800)); return { preview: true }; }
 const res = await fetch(INTAKE_ENDPOINT, {
 method: 'POST',
-headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-body: JSON.stringify(Object.assign({}, v, { session_id: this.sessionId || null }))
+headers: { Accept: 'application/json' },
+// Netlify Forms ignores JSON. Every field also needs an input in the hidden form in intake.html.
+body: new URLSearchParams(Object.assign({}, v, { 'form-name': 'intake', session_id: this.sessionId || '' }))
 });
 if (!res.ok) throw new Error('Intake endpoint answered ' + res.status);
 return { preview: false };
