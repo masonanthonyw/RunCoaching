@@ -21,12 +21,12 @@ function home(guides) {
   return {
     url: '/', file: 'index.html', faq,
     title: 'Online Running Coach for 5K to Marathon | Mason Watkins Athletics',
-    description: 'Online running coaching from Mason Watkins, 5K to marathon. Weekly check-ins and a plan that changes when your week does. From $59.99 a month, no lock-in.',
+    description: 'Online running coaching from Mason Watkins, 5K to marathon. Weekly check-ins and a plan that changes when your week does. From $79 a month, no lock-in.',
     body: `<section class="hero"><div class="wrap">
 <div class="hero-copy"><h1><span class="h1-label">Online running coach, 5K to marathon</span> <span class="display">Your week first. Then the plan.</span></h1>
 <p class="lead">I’m Mason Watkins. I coach runners who fit training around jobs, shifts and families. Every week I look at how it went, change what needs changing and tell you why.</p>
 <p class="actions"><a class="btn" href="/plans.html" data-ev="compare_coaching" data-place="home-hero">Compare coaching</a><a class="btn btn-line" href="/training-plans.html#preview-marathon" data-ev="sample_week_link" data-place="home-hero">See a sample week</a></p>
-<p class="hero-facts">From $59.99 a month (USD), month to month. Your coach has run a 4:13 mile and a 69:04 half marathon.</p></div>
+<p class="hero-facts">From $79 a month (USD), month to month. Your coach has run a 4:13 mile and a 69:04 half marathon.</p></div>
 <div class="hero-photo">${portrait('fetchpriority="high"')}</div>
 </div></section>
 
@@ -77,7 +77,7 @@ function plans() {
     ['Do you coach runners under 18?', 'Yes, with a parent or guardian’s agreement before the athlete completes the intake form.'],
   ];
   const rows = [
-    ['Price (USD)', 'Varies, one time', '$59.99 a month', '$89.99 a month'],
+    ['Price (USD)', 'Varies, one time', '$79 a month', '$139 a month'],
     ['Plan for your goal race', 'Yes', 'Yes, custom', 'Yes, custom'],
     ['Weekly check-in', 'No', 'Yes', 'Yes'],
     ['Weekly adjustments', 'No', 'Yes', 'Yes'],
@@ -91,7 +91,7 @@ function plans() {
     url: '/plans.html', file: 'plans.html', faq,
     schema: SERVICES,
     title: 'Running Coaching Plans and Pricing | Mason Watkins Athletics',
-    description: 'Compare Full Coaching ($59.99/month), 1:1 Premium ($89.99/month) and one-time 16-week training plans with coach Mason Watkins. No joining fee or lock-in.',
+    description: 'Compare Full Coaching ($79/month), 1:1 Premium ($139/month) and one-time 16-week training plans with coach Mason Watkins. No joining fee or lock-in.',
     body: `<section class="top"><div class="wrap"><h1><span class="h1-label">Online running coaching and prices</span> <span class="display">Pick how closely we work</span></h1>
 <p class="lead">Both monthly options include a custom plan I review every week. No joining fee, no lock-in, and you can pause when life needs you to.</p></div></section>
 
@@ -238,7 +238,7 @@ function about() {
 </div></div></section>
 
 <section class="sec"><div class="wrap"><figure class="quote"><blockquote>His plans made me so much more confident about my training and why I’m doing every single workout.</blockquote><figcaption>Kendall R., half marathon. ${link('/results.html', 'Read more athlete reviews')}</figcaption></figure></div></section>
-${cta('Train with me', 'Monthly coaching starts at $59.99 (USD), with no lock-in.', '<a class="btn" href="/plans.html" data-ev="compare_coaching" data-place="about-close">Compare coaching</a><a class="btn btn-line" href="/guides/">Read my guides</a>')}`,
+${cta('Train with me', 'Monthly coaching starts at $79 (USD), with no lock-in.', '<a class="btn" href="/plans.html" data-ev="compare_coaching" data-place="about-close">Compare coaching</a><a class="btn btn-line" href="/guides/">Read my guides</a>')}`,
   };
 }
 
@@ -321,7 +321,7 @@ function policies() {
 <h3>Your right to delete</h3><p>You can ask me to see, correct or delete your information at any time. Email ${mail()} with your request. I’ll confirm once it’s done.</p>
 <h3>Athletes under 18</h3><p>A parent or guardian must agree before an athlete under 18 completes the intake form.</p>
 <h2 id="terms">Coaching terms</h2>
-<h3>Billing and renewal</h3><p>Full Coaching costs $59.99 per month (USD). 1:1 Premium costs $89.99 per month (USD).</p><p>Coaching is a month-to-month arrangement, with no joining or lock-in fees. Your plan renews automatically each month until you pause or cancel.</p><p>Training Plans are one-time purchases of a 16-week plan, bought through Final Surge and delivered on your Final Surge calendar. Plans are followed as written and are not changed after purchase. You can reach out by email or through Final Surge with any questions.</p>
+<h3>Billing and renewal</h3><p>Full Coaching costs $79 per month (USD). 1:1 Premium costs $139 per month (USD).</p><p>Coaching is a month-to-month arrangement, with no joining or lock-in fees. Your plan renews automatically each month until you pause or cancel.</p><p>Training Plans are one-time purchases of a 16-week plan, bought through Final Surge and delivered on your Final Surge calendar. Plans are followed as written and are not changed after purchase. You can reach out by email or through Final Surge with any questions.</p>
 <h3>Starting your program</h3><p>After you sign up, complete the athlete intake form. I’ll deliver your custom plan within 48 hours of receiving the completed form. We’ll review the plan on a kickoff call and agree on your training start date.</p>
 <h3>Health and safety</h3><p>Running and exercise carry a risk of injury. Check with a doctor before starting any training program, especially if you have a medical condition or have been inactive.</p><p>Coaching provided here is not medical advice. Stop training and seek medical help if you feel pain, dizziness or anything that seems wrong.</p>
 <h2 id="cancellation">Cancelling</h2><p>Coaching is month-to-month with no lock-in. To cancel, email ${mail()} before your next billing date.</p>

@@ -3,8 +3,8 @@
 window.SITE_CONFIG = {
   email: 'masonwatkinsathletics@gmail.com',                      // public contact email
   finalSurgeUrl: '',              // your Final Surge store (Training Plans "Buy" buttons)
-  fullCoachingPaymentLink: '',    // Stripe Payment Link for Full Coaching, $59.99/month
-  premiumPaymentLink: '',         // Stripe Payment Link for 1:1 Premium, $89.99/month
+  fullCoachingPaymentLink: 'https://buy.stripe.com/5kQ9AL1Wj20Jde619X4F205',    // Stripe Payment Link for Full Coaching, $79/month
+  premiumPaymentLink: 'https://buy.stripe.com/9B628jcAX0WF1vobOB4F206',         // Stripe Payment Link for 1:1 Premium, $139/month
   inquiryFormEndpoint: '',        // Formspree or Web3Forms URL for the Contact page form
   intakeFormEndpoint: '/',         // where Athlete Intake answers are sent ('/' = Netlify Forms)
   stripeCheckoutUrl: '',          // "Complete checkout" button on the locked intake page (empty = Coaching plans page)

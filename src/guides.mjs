@@ -93,7 +93,7 @@ ${shiftWeek()}
     published: '2026-12-22',
     related: ['running-around-shift-work', 'threshold-running'],
     service: ['See exactly what each option includes', 'Both of my monthly options and the fixed plan, line by line.', compare],
-    body: `<p>Most one-to-one online coaching I found publishes a price between about <strong>$100 and $325 a month</strong>. My coaching costs $59.99 or $89.99 a month. Apps and fixed plans usually cost less, because a person isn’t reviewing your week.</p>
+    body: `<p>Most one-to-one online coaching I found publishes a price between about <strong>$100 and $325 a month</strong>. My coaching costs $79 or $139 a month. Apps and fixed plans usually cost less, because a person isn’t reviewing your week.</p>
 <table class="mini"><caption>Prices published on each site, checked December 22, 2026 (USD). They can change, so confirm before you buy.</caption><thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead><tbody>
 <tr><th scope="row"><a href="https://www.runfitcoach.com/">RunFitCoach</a></th><td>$159 or $199 a month, first two months committed</td></tr>
 <tr><th scope="row"><a href="https://www.elevateyourrunning.com/coaching">Elevate Your Running</a></th><td>$175 to $325 a month</td></tr>
@@ -101,11 +101,11 @@ ${shiftWeek()}
 <tr><th scope="row"><a href="https://knightonruns.com/1-on-1-online-running-coaching/">Knighton Runs</a></th><td>$300 a month</td></tr>
 <tr><th scope="row"><a href="https://teamrunrun.com/">Team RunRun</a>, many coaches</th><td>From $45 a month. Coaches set their own prices</td></tr>
 <tr><th scope="row"><a href="https://www.strava.com/pricing">Strava with Runna</a>, app only</th><td>$149.99 a year</td></tr>
-<tr><th scope="row">Mason Watkins Athletics</th><td>$59.99 or $89.99 a month</td></tr></tbody></table>
+<tr><th scope="row">Mason Watkins Athletics</th><td>$79 or $139 a month</td></tr></tbody></table>
 <h2>What are you paying for?</h2>
 <p>Mostly time and attention. When you compare coaches, check how often someone looks at your training, how often you talk, what can change after a missed workout, and whether you’re committed to a minimum term. A higher price can mean more contact or more experience. It isn’t proof of either, so ask.</p>
 <h2>What would three months with me cost?</h2>
-<p>For three full months, Full Coaching totals <strong>$179.97</strong> and 1:1 Premium totals <strong>$269.97</strong>. That’s a $90 difference over the same period. Billing is monthly, so you don’t need to commit to three months.</p>
+<p>For three full months, Full Coaching totals <strong>$237</strong> and 1:1 Premium totals <strong>$417</strong>. That’s a $180 difference over the same period. Billing is monthly, so you don’t need to commit to three months.</p>
 <p>Full Coaching includes a monthly video call and weekly check-ins. It suits a runner who can explain what changed in a written update. If talking through your week helps you make decisions, compare that monthly call with Premium’s weekly calls, WhatsApp access and form and gear feedback. Messaging access doesn’t guarantee an immediate reply.</p>
 <h2>When a fixed plan makes more sense</h2>
 <p>Imagine you know your race date, can protect four running days and already know how to move a session when a meeting runs late. A <a href="/training-plans.html">16-week schedule</a> may give you enough structure. It’s a one-time purchase. You can ask questions about the workouts, but the schedule stays as written.</p>

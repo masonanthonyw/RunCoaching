@@ -76,11 +76,15 @@ return { preview: false };
 }
 componentDidMount() {
 let sid = null;
-try { sid = new URLSearchParams(window.location.search).get('session_id'); } catch (e) { sid = null; }
+try { sid = new URLSearchParams(window.location.search).get('session_id') || localStorage.getItem('mwaIntakeSession'); } catch (e) { sid = null; }
 if (!sid || !VERIFY_ENDPOINT) return; // stays locked
 this.sessionId = sid;
 this.setState({ access: 'checking' });
-this.verifyPayment(sid).then((paid) => this.setState({ access: paid ? 'unlocked' : 'locked', via: 'stripe' }))
+this.verifyPayment(sid).then((paid) => {
+// Remember a paid checkout so a client who closes the page can come back and finish.
+if (paid) { try { localStorage.setItem('mwaIntakeSession', sid); } catch (e) { /* storage blocked: the link still works */ } }
+this.setState({ access: paid ? 'unlocked' : 'locked', via: 'stripe' });
+})
 .catch((e) => { console.error('Payment check failed:', e && e.message); this.setState({ access: 'locked' }); });
 }
 componentDidUpdate(prev, prevState) {
@@ -135,6 +139,7 @@ if (bad.length) { this.setState({ err: x, tried: true }); const el = this['el_' 
 this.setState({ status: 'sending', err: {}, tried: false });
 try {
 const r = await this.send(v);
+try { localStorage.removeItem('mwaIntakeSession'); } catch (e) { /* nothing stored */ }
 this.setState({ status: 'sent', preview: r.preview, sentName: String(v.fullName).trim().split(/\s+/)[0] });
 } catch (e) {
 console.error('Intake form failed to send:', e && e.message); // never log the answers themselves

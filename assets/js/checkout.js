@@ -7,8 +7,8 @@ const agreed = !!(this.state && this.state.agreed);
 const list = (p.features ?? 'Everything in Full Coaching|Weekly video call (once per week)|24/7 Discord access (reply times vary)|Direct access to Mason on WhatsApp|Run form and gear feedback').split('|');
 return {
 planName: p.planName ?? '1:1 Premium',
-price: p.price ?? '$89.99',
-intro: p.intro ?? 'The personalized 1-1 coaching costs $89.99 per month (USD).',
+price: p.price ?? '$139',
+intro: p.intro ?? 'The personalized 1-1 coaching costs $139 per month (USD).',
 paymentLink: p.paymentLink ?? '#payment-link',
 features: list.map((t) => ({ text: t })),
 agreed: agreed,

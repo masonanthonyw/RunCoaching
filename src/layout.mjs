@@ -55,7 +55,7 @@ const service = (id, name, price) => ({
   '@type': 'Service', '@id': `${SITE}/plans.html#${id}`, name, serviceType: 'Online running coaching', url: `${SITE}/plans.html#${id}`, provider: { '@id': ORG },
   offers: { '@type': 'Offer', price, priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } } },
 });
-export const SERVICES = [service('full-coaching', 'Full Coaching', '59.99'), service('premium-coaching', '1:1 Premium', '89.99')];
+export const SERVICES = [service('full-coaching', 'Full Coaching', '79.00'), service('premium-coaching', '1:1 Premium', '139.00')];
 
 export const crumbs = (trail) => ({
   '@type': 'BreadcrumbList',
@@ -122,11 +122,11 @@ const TICK = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"
 const ticks = (items) => `<ul class="ticks">${items.map((i) => `<li>${TICK}<span>${i}</span></li>`).join('')}</ul>`;
 
 export const offers = (place) => `<div class="offers">
-<article id="full-coaching"><h3>Full Coaching</h3><p class="price"><b class="display">$59.99</b> a month (USD)</p>
+<article id="full-coaching"><h3>Full Coaching</h3><p class="price"><b class="display">$79</b> a month (USD)</p>
 <p>For runners who can put their week into a written check-in.</p>
 ${ticks(['Custom plan on your Final Surge calendar', 'Weekly check-in and plan adjustments', 'Monthly video call', '24/7 Discord access for questions (reply times vary)', 'Strength and mobility routines', 'Race-day strategy'])}
 <a class="btn btn-line" href="/checkout-full.html" data-ev="select_offer" data-tier="full" data-place="${place}">Start Full Coaching</a></article>
-<article id="premium-coaching" class="is-premium"><h3>1:1 Premium</h3><p class="price"><b class="display">$89.99</b> a month (USD)</p>
+<article id="premium-coaching" class="is-premium"><h3>1:1 Premium</h3><p class="price"><b class="display">$139</b> a month (USD)</p>
 <p>For runners who want to talk it through every week.</p>
 ${ticks(['Everything in Full Coaching', 'Weekly video call', 'Direct access to me on WhatsApp', 'Run form and gear feedback'])}
 <a class="btn" href="/checkout-premium.html" data-ev="select_offer" data-tier="premium" data-place="${place}">Start 1:1 Premium</a></article>

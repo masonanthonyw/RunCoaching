@@ -59,7 +59,7 @@ Contact form: create one at formspree.io and paste its endpoint into `inquiryFor
 
 **STATUS: DEFERRED (Owner: Mason)**
 
-1. Create Payment Links for Full Coaching ($59.99/month) and 1:1 Premium ($89.99/month) and paste them into `config.js`.
+1. Create Payment Links for Full Coaching ($79/month) and 1:1 Premium ($139/month) and paste them into `config.js`.
 2. In each Payment Link, set the after-payment redirect to
    `https://masonwatkinsathletics.com/intake.html?session_id={CHECKOUT_SESSION_ID}`. Keep Managed Payments off: it excludes live coaching and adds 3.5%.
 3. `netlify/functions/verify-payment.mjs` looks the session up in Stripe and answers `{"paid": true}` only when `payment_status` is `"paid"`. It needs `STRIPE_SECRET_KEY` in Netlify's environment variables: use a restricted key that can only read Checkout Sessions. Test it with `node --test src/verify-payment.test.mjs`.
