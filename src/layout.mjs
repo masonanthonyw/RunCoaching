@@ -1,6 +1,5 @@
 // Shared page shell and components. Every public page is generated from here.
 export const SITE = 'https://masonwatkinsathletics.com';
-// Also set as `email` in assets/js/config.js, which the checkout and intake pages read.
 export const EMAIL = 'masonwatkinsathletics@gmail.com';
 export const mail = (text = EMAIL) => `<a href="mailto:${EMAIL}" data-ev="email_click">${text}</a>`;
 const ORG = `${SITE}/#organization`;
@@ -55,7 +54,20 @@ const service = (id, name, price) => ({
   '@type': 'Service', '@id': `${SITE}/plans.html#${id}`, name, serviceType: 'Online running coaching', url: `${SITE}/plans.html#${id}`, provider: { '@id': ORG },
   offers: { '@type': 'Offer', price, priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } } },
 });
-export const SERVICES = [service('full-coaching', 'Full Coaching', '79.00'), service('premium-coaching', '1:1 Premium', '139.00')];
+// Every monthly option: prices, features and Stripe links live here only. A new price needs a new Stripe link.
+export const TIERS = [
+  {
+    id: 'full-coaching', tier: 'full', name: 'Full Coaching', price: 79, checkout: '/checkout-full.html', pay: 'https://buy.stripe.com/5kQ9AL1Wj20Jde619X4F205',
+    who: 'For runners who can put their week into a written check-in.',
+    features: ['Custom plan on your Final Surge calendar', 'Weekly check-in and plan adjustments', 'Monthly video call', '24/7 Discord access for questions (reply times vary)', 'Strength and mobility routines', 'Race-day strategy'],
+  },
+  {
+    id: 'premium-coaching', tier: 'premium', name: '1:1 Premium', price: 139, checkout: '/checkout-premium.html', pay: 'https://buy.stripe.com/9B628jcAX0WF1vobOB4F206',
+    who: 'For runners who want to talk it through every week.',
+    features: ['Everything in Full Coaching', 'Weekly video call', 'Direct access to me on WhatsApp', 'Run form and gear feedback'],
+  },
+];
+export const SERVICES = TIERS.map((t) => service(t.id, t.name, t.price.toFixed(2)));
 
 export const crumbs = (trail) => ({
   '@type': 'BreadcrumbList',
@@ -99,7 +111,7 @@ ${social}
 <link rel="stylesheet" href="/assets/css/main.css">
 <script src="/assets/js/config.js" defer></script>
 <script src="/assets/js/analytics.js" defer></script>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js" defer></script>${p.script ? `\n<script src="${p.script}" defer></script>` : ''}
 </head>
 <body>
 ${header(p.url)}
@@ -119,17 +131,13 @@ export const faqList = (faq) => `<div class="faq">${faq.map(([q, a]) => `<detail
 export const cta = (title, text, links) => `<section class="sec cta"><div class="wrap"><div><h2>${title}</h2><p>${text}</p></div><p class="actions">${links}</p></div></section>`;
 
 const TICK = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-12" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
-const ticks = (items) => `<ul class="ticks">${items.map((i) => `<li>${TICK}<span>${i}</span></li>`).join('')}</ul>`;
+export const ticks = (items) => `<ul class="ticks">${items.map((i) => `<li>${TICK}<span>${i}</span></li>`).join('')}</ul>`;
 
 export const offers = (place) => `<div class="offers">
-<article id="full-coaching"><h3>Full Coaching</h3><p class="price"><b class="display">$79</b> a month (USD)</p>
-<p>For runners who can put their week into a written check-in.</p>
-${ticks(['Custom plan on your Final Surge calendar', 'Weekly check-in and plan adjustments', 'Monthly video call', '24/7 Discord access for questions (reply times vary)', 'Strength and mobility routines', 'Race-day strategy'])}
-<a class="btn btn-line" href="/checkout-full.html" data-ev="select_offer" data-tier="full" data-place="${place}">Start Full Coaching</a></article>
-<article id="premium-coaching" class="is-premium"><h3>1:1 Premium</h3><p class="price"><b class="display">$139</b> a month (USD)</p>
-<p>For runners who want to talk it through every week.</p>
-${ticks(['Everything in Full Coaching', 'Weekly video call', 'Direct access to me on WhatsApp', 'Run form and gear feedback'])}
-<a class="btn" href="/checkout-premium.html" data-ev="select_offer" data-tier="premium" data-place="${place}">Start 1:1 Premium</a></article>
+${TIERS.map((t) => `<article id="${t.id}"${t.tier === 'premium' ? ' class="is-premium"' : ''}><h3>${t.name}</h3><p class="price"><b class="display">$${t.price}</b> a month (USD)</p>
+<p>${t.who}</p>
+${ticks(t.features)}
+<a class="btn${t.tier === 'premium' ? '' : ' btn-line'}" href="${t.checkout}" data-ev="select_offer" data-tier="${t.tier}" data-place="${place}">Start ${t.name}</a></article>`).join('\n')}
 <article class="is-fixed"><div><h3>16-week training plan</h3><p>Happy to manage your own week? Buy a fixed schedule once and follow it as written. Beginner, intermediate and advanced, 5K to marathon. Prices vary by plan. <span data-store-soon>The store isn’t open yet, but you can read the sample weeks now.</span></p></div>
 <a class="btn btn-line" href="/training-plans.html" data-ev="select_offer" data-tier="fixed" data-place="${place}">See sample weeks</a></article>
 </div>`;

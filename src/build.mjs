@@ -3,9 +3,10 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { SITE, shell, article, crumbs, guideList, EMAIL } from './layout.mjs';
+import { SITE, TIERS, shell, article, crumbs, guideList, EMAIL } from './layout.mjs';
 import { guides as drafts } from './guides.mjs';
 import { pages } from './pages.mjs';
+import { startPages } from './start.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const words = (html) => html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
@@ -34,7 +35,7 @@ ${body}
   };
 }
 
-const all = [...pages(guides), ...guides.map(guidePage)];
+const all = [...pages(guides), ...startPages(), ...guides.map(guidePage)];
 for (const p of all) {
   const out = join(root, p.file);
   mkdirSync(dirname(out), { recursive: true });
@@ -48,7 +49,6 @@ ${all.filter((p) => !p.noindex).map((p) => `  <url><loc>${SITE}${p.url}</loc>${d
 `);
 
 /* ---------- Checks: a broken build fails here instead of on the live site ---------- */
-const DEFERRED = ['/checkout-full.html', '/checkout-premium.html']; // Owner-only pages. Link to them, never open them.
 const html = Object.fromEntries(all.map((p) => [p.url, readFileSync(join(root, p.file), 'utf8')]));
 const ids = (h) => [...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 for (const p of all) {
@@ -57,11 +57,12 @@ for (const p of all) {
   assert.equal(new Set(ids(h)).size, ids(h).length, `${p.url}: duplicate id`);
   assert(!/undefined|\[object|NaN|\$\{/.test(h), `${p.url}: template leak`);
   if (!p.noindex) assert(p.title.length <= 70 && p.description.length >= 110 && p.description.length <= 165, `${p.url}: title ${p.title.length}, description ${p.description.length}`);
+  // An old Stripe link would still charge the old price, so only a tier's own checkout may hold one.
+  assert.deepEqual(h.match(/https:\/\/[a-z.]*stripe\.com[^"]*/g) || [], TIERS.filter((t) => t.checkout === p.url).map((t) => t.pay), `${p.url}: unexpected Stripe link`);
   for (const [, href] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^https:/.test(href) || href === `mailto:${EMAIL}`) continue;
     const [path, hash] = href.split('#');
     const target = path || p.url;
-    if (DEFERRED.includes(target)) continue;
     assert(html[target] || existsSync(join(root, target)), `${p.url}: broken link ${href}`);
     if (hash) assert(ids(html[target]).includes(hash), `${p.url}: missing anchor ${href}`);
   }

@@ -1,4 +1,4 @@
-/* Public site styles. Payment and intake pages still use site.css. */
+/* Styles for every page. */
 @font-face{font-family:"Barlow Fallback";src:local("Arial");font-weight:400 500;size-adjust:96.8%;ascent-override:103.3%;descent-override:20.7%;line-gap-override:0%}
 @font-face{font-family:"Barlow Fallback";src:local("Arial Bold");font-weight:700;size-adjust:92%;ascent-override:108.7%;descent-override:21.7%;line-gap-override:0%}
 @font-face{font-family:"Anton Fallback";src:local("Impact"),local("Arial Narrow Bold");size-adjust:94.8%;ascent-override:124%;descent-override:34.7%;line-gap-override:0%}
@@ -338,7 +338,7 @@ html:not(.js) .picker{display:none}
 /* Form */
 .form{display:grid;gap:8px}
 .form label{margin-top:16px;font-weight:700}
-.form :is(input,textarea){width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:500 18px/1.4 var(--sans)}
+.form :is(input:not([type=checkbox]),select,textarea){width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:500 18px/1.4 var(--sans)}
 .form textarea{resize:vertical}
 .form small{font-size:16px;color:var(--slate)}
 .form [aria-invalid=true]{border-color:#B00E22;background:#FFF5F6}
@@ -346,6 +346,31 @@ html:not(.js) .picker{display:none}
 .form .btn{margin-top:18px;justify-self:start}
 .form-status{font-weight:700}
 .form-status:empty{display:none}
+
+/* Checkout and intake */
+.top .crumbs{margin-bottom:18px}
+.offer-detail{display:grid;gap:18px}
+.offer-detail .ticks{margin:0}
+.order{display:grid;gap:18px;padding:clamp(22px,3vw,36px);background:var(--mist);border-top:4px solid var(--red)}
+.order h2{font-size:26px}
+.order dl div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-top:1px solid var(--rule)}
+.order dl div:last-child{border-bottom:1px solid var(--rule)}
+.order dd{font-weight:700}
+.order .fine{margin-top:-10px;font-size:16px;color:var(--slate)}
+.order .next{padding-top:18px;border-top:1px solid var(--rule);font-size:16px;line-height:1.5}
+.tick{display:grid;grid-template-columns:24px 1fr;gap:14px;line-height:1.5;cursor:pointer}
+.tick input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--red)}
+.intake{max-width:920px}
+.intake fieldset{min-width:0;margin-top:clamp(28px,4vw,44px);padding-top:24px;border-top:4px solid var(--ink)}
+.intake legend{float:left;width:100%;margin-bottom:16px;padding:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.15;letter-spacing:-.012em}
+.intake legend~*{clear:both}
+.intake fieldset>p{max-width:40em;margin-bottom:20px}
+.intake .grid{display:grid;gap:22px 28px}
+.intake .grid>div{display:grid;gap:8px;align-content:start;min-width:0}
+.intake .grid label{margin:0}
+.intake label>span{font-weight:400}
+.intake .btn{margin-top:28px}
+@media(min-width:700px){.intake .grid{grid-template-columns:1fr 1fr}.intake .wide{grid-column:1/-1}}
 
 /* Footer */
 .foot{background:var(--ink);color:#D5D5D8;padding-block:clamp(48px,6vw,84px) 32px;font-size:17px}

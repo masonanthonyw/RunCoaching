@@ -72,7 +72,7 @@ function plans() {
     ['Is an app enough for me?', 'It might be. If you only need a schedule, a good app or my fixed plan can do the job, and apps can adapt to missed runs. Coaching is for when work, motivation or a big goal keeps getting in the way and you want a person to talk it through with.'],
     ['How quickly will you reply?', 'Discord is open all day, but I’m one person, so reply times vary. Weekly check-ins and scheduled calls are where the main decisions get made.'],
     ['Can I pause?', `Yes. Email ${mail()} at least 3 days before your next billing date to pause coaching and billing. See the ${link('/policies.html#pause', 'pause policy')}.`],
-    ['How do I cancel?', `Email ${mail()} before your next billing date. There’s no minimum term. See the ${link('/policies.html#cancellation', 'cancellation terms')}.`],
+    ['How do I cancel?', `Email ${mail()} at least 3 days before your next billing date. There’s no minimum term. See the ${link('/policies.html#cancellation', 'cancellation terms')}.`],
     ['What if something hurts?', 'Tell me, and stop if you feel pain that seems wrong. I can change your training, but I don’t diagnose or treat injuries. That’s a job for a doctor or physical therapist.'],
     ['Do you coach runners under 18?', 'Yes, with a parent or guardian’s agreement before the athlete completes the intake form.'],
   ];
@@ -308,7 +308,7 @@ function policies() {
   return {
     url: '/policies.html', file: 'policies.html',
     title: 'Terms, Privacy, Refunds and Pausing | Mason Watkins Athletics',
-    description: 'Read the Mason Watkins Athletics coaching terms: monthly billing, cancelling, refunds, pausing with 3 days’ notice, and how your information is handled.',
+    description: 'Read the Mason Watkins Athletics coaching terms: monthly billing, refunds, cancelling or pausing with 3 days’ notice, and how your information is handled.',
     body: `<section class="top"><div class="wrap"><h1 class="display">Terms and policies</h1>
 <p class="lead">Last updated December 22, 2026. Questions about any of this go to ${mail()}.</p></div></section>
 <div class="wrap sec sec-tight reading"><article class="prose">
@@ -324,7 +324,7 @@ function policies() {
 <h3>Billing and renewal</h3><p>Full Coaching costs $79 per month (USD). 1:1 Premium costs $139 per month (USD).</p><p>Coaching is a month-to-month arrangement, with no joining or lock-in fees. Your plan renews automatically each month until you pause or cancel.</p><p>Training Plans are one-time purchases of a 16-week plan, bought through Final Surge and delivered on your Final Surge calendar. Plans are followed as written and are not changed after purchase. You can reach out by email or through Final Surge with any questions.</p>
 <h3>Starting your program</h3><p>After you sign up, complete the athlete intake form. I’ll deliver your custom plan within 48 hours of receiving the completed form. We’ll review the plan on a kickoff call and agree on your training start date.</p>
 <h3>Health and safety</h3><p>Running and exercise carry a risk of injury. Check with a doctor before starting any training program, especially if you have a medical condition or have been inactive.</p><p>Coaching provided here is not medical advice. Stop training and seek medical help if you feel pain, dizziness or anything that seems wrong.</p>
-<h2 id="cancellation">Cancelling</h2><p>Coaching is month-to-month with no lock-in. To cancel, email ${mail()} before your next billing date.</p>
+<h2 id="cancellation">Cancelling</h2><p>Coaching is month-to-month with no lock-in. To cancel, email ${mail()} <b>at least 3 days before your next billing date</b>.</p>
 <h2 id="refunds">Refunds</h2><p>Refunds are handled case by case, at my discretion.</p><ul><li>If half of the billing month has already passed, a refund generally is not issued.</li><li>If a payment was made by accident, or you ask within a day or two of paying, a refund may be issued depending on the situation.</li></ul><p>To ask for a refund, email ${mail()} with your name, the date you paid and what happened.</p>
 <h2 id="pause">Pausing</h2><p>Programs are flexible and can be paused if you need some time off.</p><ul><li>To pause coaching and billing, email ${mail()} <b>at least 3 days before your next billing date</b>.</li><li>Include a brief reason explaining the issue or situation, such as injury, illness, travel or a busy stretch at work, so I understand what is going on.</li></ul><p>When you are ready to start again, email me and we will pick your training back up.</p>
 </article><aside><nav class="toc" aria-label="Policies on this page"><h2>On this page</h2>${sections.map(([id, t]) => link('#' + id, t)).join('')}</nav></aside></div>`,
