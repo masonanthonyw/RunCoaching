@@ -25,33 +25,61 @@
     box.hidden = false;
   }
 
-  /* Training plan picker. All 12 weeks are in the page. This shows one at a time. */
+  /* Deep links use the same product IDs as the private fulfillment catalog. */
   const picker = $('[data-picker]');
   if (picker) {
-    const RACES = ['5k', '10k', 'half', 'marathon'];
+    const groups = Array.from(document.querySelectorAll('[data-race-group]'));
+    const panels = Array.from(document.querySelectorAll('[data-level]'));
     const show = () => {
       const { race, level } = Object.fromEntries(new FormData(picker));
-      document.querySelectorAll('[data-race-group]').forEach((g) => g.classList.toggle('on', g.dataset.raceGroup === race));
-      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.dataset.race === race && p.dataset.level === level));
-      return { race, level };
+      const base = $('input[value="base"] + span', picker);
+      base.textContent = ['5k', '10k'].includes(race) ? 'Couch' : 'Foundation';
+      groups.forEach(g => g.classList.toggle('on', g.dataset.raceGroup === race));
+      panels.forEach(p => p.classList.toggle('on', p.dataset.race === race && p.dataset.level === level));
+      const active = $('.panel.on');
+      $('[data-announcer]').textContent = $('h3', active).textContent + '. ' + $('.load-line', active).textContent;
+      return active;
     };
     const fromHash = () => {
-      const race = location.hash.replace(/^#(preview-)?/, '');
-      if (!RACES.includes(race)) return;
+      const dest = document.getElementById(location.hash.slice(1));
+      const exact = dest?.closest('[data-level]');
+      const race = exact?.dataset.race || location.hash.replace(/^#(preview-)?/, '');
+      if (!groups.some(g => g.dataset.raceGroup === race)) return;
       picker.elements.race.value = race;
+      if (exact) picker.elements.level.value = exact.dataset.level;
       show();
-      if (location.hash.startsWith('#preview-')) {
-        const group = document.getElementById('preview-' + race);
-        group.focus({ preventScroll: true });
-        group.scrollIntoView();
+      if (exact || location.hash.startsWith('#preview-')) {
+        $('#sample').scrollIntoView();
+        dest.focus({ preventScroll: true });
       }
     };
-    picker.addEventListener('change', () => track('sample_week_view', show()));
-    picker.addEventListener('submit', (e) => e.preventDefault());
+    picker.addEventListener('change', () => {
+      const active = show();
+      history.replaceState(null, '', '#' + $('[id^="plan-"]', active).id);
+      track('sample_week_view', { ...active.dataset });
+    });
+    picker.addEventListener('submit', e => e.preventDefault());
     window.addEventListener('hashchange', fromHash);
+    window.addEventListener('pageshow', show);
     show();
     fromHash();
   }
+
+  const demo = $('[data-demo]');
+  if (demo) {
+    const calc = () => {
+      const { miles, minutes } = demo.elements;
+      const seconds = Math.round(60 * minutes.valueAsNumber / miles.valueAsNumber);
+      $('output', demo).textContent = miles.validity.valid && minutes.validity.valid && Number.isFinite(seconds) && seconds > 0
+        ? Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' per mile'
+        : 'Enter a positive distance and time.';
+    };
+    demo.addEventListener('input', calc);
+    demo.addEventListener('submit', e => e.preventDefault());
+    demo.addEventListener('reset', () => setTimeout(calc, 0));
+    calc();
+  }
+
 
   /* Week one is the Monday 15 weeks before race week */
   const count = $('[data-countdown]');

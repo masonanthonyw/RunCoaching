@@ -1,3 +1,4 @@
+import { products, prices, offer, demo, planGuide } from './plan-shop.mjs';
 // Copy and structure for the core pages. Articles live in guides.mjs.
 import { RACES, LEVELS, week } from './plan-data.mjs';
 import { SERVICES, faqList, cta, offers, shiftWeek, track, guideList, EMAIL, mail } from './layout.mjs';
@@ -6,7 +7,7 @@ const link = (href, text) => `<a href="${href}">${text}</a>`;
 const portrait = (extra) => `<img src="/assets/img/mason-watkins.webp" width="560" height="560" alt="Mason Watkins, arms crossed, in a racing singlet" ${extra}>`;
 
 export const pages = (guides) => [
-  home(guides), plans(), trainingPlans(), about(), results(), hub(guides), contact(), policies(), notFound(),
+  home(guides), plans(), trainingPlans(), planGuide(EMAIL), about(), results(), hub(guides), contact(), policies(), notFound(),
 ];
 
 /* ---------- Home ---------- */
@@ -14,8 +15,8 @@ function home(guides) {
   const faq = [
     ['Do I need to be fast?', 'No. I coach every level, from a first 5K to experienced marathoners chasing a time.'],
     ['Is there a contract?', 'No. Coaching runs month to month, with no joining fee and no lock-in.'],
-    ['How do I start?', `Choose Full Coaching or 1:1 Premium, then complete the intake form. I build your plan within 48 hours of receiving it. ${link('/plans.html#how-it-works', 'See each step')}.`],
-    ['What if I only want a plan?', `A fixed 16-week plan is a one-time purchase that comes as a PDF. They aren’t on sale yet. The plan stays as written, so it suits runners who can move sessions around on their own. ${link('/training-plans.html', 'Preview the weeks')}.`],
+    ['How do I start?', `For coaching, choose Full Coaching or 1:1 Premium, then complete the intake form. I build your plan within 48 hours of receiving it. ${link('/plans.html#how-it-works', 'See each step')}.`],
+    ['What if I only want a plan?', `My 16-week plans are self-guided workbooks for Google Sheets or Excel. Check the preview for each plan’s price and availability. The plan stays as written, so it suits runners who can move sessions around on their own. ${link('/training-plans.html', 'Preview the weeks')}.`],
     ['Where does my training live?', 'I email your plan to you, with the effort to aim for on every run. You tell me how it went at your weekly check-in, or on Discord any time.'],
   ];
   return {
@@ -25,7 +26,7 @@ function home(guides) {
     body: `<section class="hero"><div class="wrap">
 <div class="hero-copy"><h1><span class="h1-label">Online running coach, 5K to marathon</span> <span class="display">Your week first. Then the plan.</span></h1>
 <p class="lead">I’m Mason Watkins. I coach runners who fit training around jobs, shifts and families. Every week I look at how it went, change what needs changing and tell you why.</p>
-<p class="actions"><a class="btn" href="/plans.html" data-ev="compare_coaching" data-place="home-hero">Compare coaching</a><a class="btn btn-line" href="/training-plans.html#preview-marathon" data-ev="sample_week_link" data-place="home-hero">See a sample week</a></p>
+<p class="actions"><a class="btn" href="/plans.html" data-ev="compare_coaching" data-place="home-hero">Compare coaching</a><a class="btn btn-line" href="/training-plans.html" data-ev="sample_week_link" data-place="home-hero">Explore 16-week plans</a></p>
 <p class="hero-facts">From $79 a month (USD), month to month. Your coach has run a 4:13 mile and a 69:04 half marathon.</p></div>
 <div class="hero-photo">${portrait('fetchpriority="high"')}</div>
 </div></section>
@@ -77,15 +78,15 @@ function plans() {
     ['Do you coach runners under 18?', 'Yes, with a parent or guardian’s agreement before the athlete completes the intake form.'],
   ];
   const rows = [
-    ['Price (USD)', 'Varies, one time', '$79 a month', '$139 a month'],
+    ['Price (USD)', link('/training-plans.html', '$15–$25 planned, one time'), '$79 a month', '$139 a month'],
     ['Plan for your goal race', 'Yes', 'Yes, custom', 'Yes, custom'],
     ['Weekly check-in', 'No', 'Yes', 'Yes'],
     ['Weekly adjustments', 'No', 'Yes', 'Yes'],
     ['Video calls', 'No', 'Monthly', 'Weekly'],
     ['Strength and mobility', 'In the plan', 'Yes', 'Yes'],
-    ['Race-day strategy', 'No', 'Yes', 'Yes'],
+    ['Race day', 'Checklist', 'Personal strategy', 'Personal strategy'],
     ['Form and gear feedback', 'No', 'No', 'Yes'],
-    ['Where to ask questions', 'Email', 'Discord', 'Discord, WhatsApp'],
+    ['Where to ask questions', 'Email for file help', 'Discord', 'Discord, WhatsApp'],
   ];
   return {
     url: '/plans.html', file: 'plans.html', faq,
@@ -130,8 +131,9 @@ ${cta('Not sure coaching is for you?', 'Look at a full sample week first. If you
 const TYPES = { easy: 'Easy run', spd: 'Speed', thr: 'Threshold', lng: 'Long run', str: 'Strength', mob: 'Mobility', rest: 'Recovery' };
 const RUNS = ['easy', 'spd', 'thr', 'lng', 'rest'];
 
-function weekPanel(race, level) {
-  const w = week(race, level);
+function weekPanel(p) {
+  const {race, level} = p;
+  const w = p.firstWeek || week(race, level);
   const top = Math.max(...w.days.map((d) => d.miles));
   const lines = (b) => `<ul>${b.lines.map((l) => `<li>${l}</li>`).join('')}</ul>`;
   const day = ({ day, items }) => {
@@ -140,8 +142,9 @@ function weekPanel(race, level) {
     return `<li><h4>${day[0] + day.slice(1).toLowerCase()}</h4><div>${main.map((b) => `<div class="session"><p><b>${b.title}</b> <span>${b.meta}</span></p>${lines(b)}</div>`).join('')}
 ${extra.map((b) => `<details><summary>${b.title} <span>${b.meta}</span></summary>${lines(b)}</details>`).join('')}</div></li>`;
   };
-  return `<div class="panel${level === 'int' ? ' on' : ''}" data-race="${race}" data-level="${level}">
-<h3>${RACES[race].name}, ${LEVELS[level].name.toLowerCase()}</h3><p>${LEVELS[level].blurb}</p>
+  return `<div class="panel${level === 'beg' ? ' on' : ''}" data-race="${race}" data-level="${level}">
+<div id="plan-${p.id}" tabindex="-1">${offer(p,EMAIL)}</div>
+<h4 class="sample-head">Week ${p.sample} of 16 <span>Sample week</span></h4>
 <dl class="totals"><div><dt>Miles</dt><dd>${w.total}</dd></div><div><dt>Run days</dt><dd>${w.runs}</dd></div><div><dt>Longest run</dt><dd>${w.long} mi</dd></div><div><dt>Strength days</dt><dd>${w.strength}</dd></div></dl>
 <ol class="bars" aria-label="Miles per day">${w.days.map((d) => {
     const run = d.items.find((b) => RUNS.includes(b.type) && b.type !== 'rest');
@@ -151,11 +154,12 @@ ${extra.map((b) => `<details><summary>${b.title} <span>${b.meta}</span></summary
 }
 
 function trainingPlans() {
-  const races = Object.keys(RACES), levels = Object.keys(LEVELS);
+  const races = Object.keys(RACES);
   const faq = [
-    ['Which level should I pick?', 'Beginner if you’re new to structured training or returning from a break. Intermediate if you run three to five days a week. Advanced if you race regularly and chase times.'],
-    ['Can the plan change after I buy it?', `No. A fixed plan stays as written for all 16 weeks. You can ask me questions at ${mail()}, but weekly changes are part of monthly coaching.`],
-    ['Is this the whole plan?', 'No. Each sample is one representative week from the build phase. Volume and intensity progress from week to week.'],
+    ['Which level should I pick?', 'Compare the starting mileage, recent long run and number of days with the last month of your running. If two levels fit, choose the one you could still manage during a busy week. Couch starts with walking. Foundation for longer races requires a running base.'],
+    ['Do I have to pay monthly?', 'No. The price covers one distance and level for all 16 weeks. Choose Google Sheets with a free Google account or use Excel if you have it.'],
+    ['Can the plan change after I buy it?', `Entering a date or race result updates the calendar or pace estimates. The workouts stay as written. Email ${mail()} for file help. For weekly changes and feedback, ${link('/plans.html#compare','compare coaching')}.`],
+    ['What happens if I miss a day?', 'Leave that row unticked. The calendar keeps moving. If you need a different weekly schedule, ask me about coaching.'],
   ];
   const pick = (name, legend, opts, on) => `<fieldset><legend>${legend}</legend>${opts.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${v === on ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>`;
   const detail = {
@@ -167,30 +171,31 @@ function trainingPlans() {
   return {
     url: '/training-plans.html', file: 'training-plans.html', faq,
     title: '5K to Marathon 16-Week Training Plans | Mason Watkins Athletics',
-    description: 'Preview 16-week 5K, 10K, half marathon and marathon training plans. See a full sample week for beginner, intermediate and advanced runners.',
-    body: `<section class="top"><div class="wrap"><h1><span class="h1-label">16-week running training plans, 5K to marathon</span> <span class="display">See the week before you commit</span></h1>
-<p class="lead">These are fixed schedules you follow on your own. Pick a race and a level to see every session in a typical week. If you want me to revise your training each week, ${link('/plans.html#compare', 'compare monthly coaching')}.</p></div></section>
-
+    description: 'Compare 16 running plans for Google Sheets or Excel. See starting mileage, peak distance and a full sample week from Couch to 5K through marathon.',
+    body: `<section class="top shop-top"><div class="wrap"><h1><span class="h1-label">16-week running plans · 5K to marathon</span> <span class="display">Find your starting line</span></h1>
+<p class="lead">A calendar, pace calculator and run log in Google Sheets or Excel. Choose a race and see how week one fits your running.</p>
+<div class="shop-jumps"><a href="#comparison">Compare all 16 plans</a><a href="#start-date">Check your start date</a><a href="#demo">Try the run log</a></div></div></section>
 <section class="sec sec-tight" id="sample"><div class="wrap">
 <h2 class="vh">Sample training week</h2>
-<form class="picker" data-picker>${pick('race', 'Race', races.map((r) => [r, RACES[r].name]), 'marathon')}${pick('level', 'Level', levels.map((l) => [l, LEVELS[l].name]), 'int')}</form>
-${races.map((r) => `<div class="race${r === 'marathon' ? ' on' : ''}" id="preview-${r}" data-race-group="${r}" tabindex="-1">${levels.map((l) => weekPanel(r, l)).join('\n')}</div>`).join('\n')}
+<form class="picker" data-picker>${pick('race','Race · planned one-time price (USD)',races.map(r=>[r,RACES[r].name+' <b>$'+prices[r]+'</b>']),'5k')}${pick('level','Level',[['base','Couch'], ...Object.entries(LEVELS).map(([id,l])=>[id,l.name])],'beg')}</form>
+<p class="vh" aria-live="polite" data-announcer></p>
+${races.map(r => `<div class="race${r === '5k' ? ' on' : ''}" id="preview-${r}" data-race-group="${r}" tabindex="-1">${products.filter(p=>p.race===r).map(weekPanel).join('\n')}</div>`).join('\n')}
 <p class="note">Effort is given as RPE, a 1 to 10 scale of how hard it feels. 3 to 4 is easy and conversational, 5 to 6 is steady, 7 is threshold, 8 and above is hard.</p>
 </div></section>
 
 <section class="sec ink"><div class="wrap split">
-<div><h2>Get the full 16 weeks</h2><p>Each fixed plan will be a one-time purchase that comes as a PDF. They aren’t on sale yet, so monthly coaching is the way to start training with me today.</p>
-<p class="actions"><a class="btn" href="/plans.html#compare" data-ev="compare_coaching" data-place="plans-store">Compare weekly coaching</a></p></div>
-<form class="count" data-countdown><h3>When would week one start?</h3><label for="race-date">Your race date</label><input type="date" id="race-date" required><button class="btn btn-light" type="submit">Count back 16 weeks</button><output for="race-date" aria-live="polite"></output>
+<div id="delivery"><h2>What comes with your plan?</h2><p>One workbook with all 16 weeks, strength and mobility instructions, a race-day checklist and a short video walkthrough. After purchase, look for an email with the workbook and video. Save a blank backup before you log your first run. If your email app doesn’t open, send the plan name to ${mail()} for a launch update.</p>
+<p>Want me to review your training and adjust next week? ${link('/plans.html#compare','Compare coaching')}.</p></div>
+<form class="count" id="start-date" data-countdown><h3>When would week one start?</h3><label for="race-date">Your race date</label><input type="date" id="race-date" required><button class="btn btn-light" type="submit">Count back 16 weeks</button><output for="race-date" aria-live="polite"></output>
 <noscript><p>Count back 15 weeks from the Monday of race week.</p></noscript></form>
 </div></section>
 
 <section class="sec"><div class="wrap">
-<div class="intro"><h2>How the 12 plans compare</h2><p>Look at the week you’d be running in the build phase, then at the last month of your own training. If the gap is wide, start a level down.</p></div>
-<div class="scroll" role="region" aria-label="Plan comparison" tabindex="0"><table class="compare"><thead><tr><th scope="col">Plan</th><th scope="col">Miles in sample week</th><th scope="col">Run days</th><th scope="col">Long run</th></tr></thead>
-<tbody>${races.flatMap((r) => levels.map((l) => { const w = week(r, l); return `<tr><th scope="row">${RACES[r].name}, ${LEVELS[l].name.toLowerCase()}</th><td>${w.total}</td><td>${w.runs}</td><td>${w.long} mi</td></tr>`; })).join('\n')}</tbody></table></div>
+<div class="intro" id="comparison"><h2>Compare all 16 plans</h2><p>Select a name to see its sample week. Mileage includes walking on run/walk days. Peak and longest run refer to training before race week.</p></div>
+<div class="scroll" role="region" aria-label="Plan comparison" tabindex="0"><table class="compare plan-table"><thead><tr><th scope="col">Plan</th><th scope="col">Runs / wk</th><th scope="col">Week 1</th><th scope="col">Peak</th><th scope="col">Longest run</th></tr></thead>
+<tbody>${products.map(p=>`<tr><th scope="row"><a href="#plan-${p.id}">${p.name}</a></th><td>${p.runs}</td><td>${p.start} mi</td><td>${p.peak} mi</td><td>${p.longest} mi</td></tr>`).join('\n')}</tbody></table></div>
 </div></section>
-
+${demo}
 <section class="sec mist"><div class="wrap">
 <h2>What changes by distance</h2>
 <div class="distances">${races.map((r) => `<div id="${r}"><h3>16-week ${RACES[r].name === 'Half marathon' ? 'half marathon' : RACES[r].name === 'Marathon' ? 'marathon' : RACES[r].name} training plans</h3><p>${RACES[r].blurb}</p>${detail[r].map((d) => `<p>${d}</p>`).join('')}<p>${link(`#preview-${r}`, `See the ${RACES[r].name === '5K' || RACES[r].name === '10K' ? RACES[r].name : RACES[r].name.toLowerCase()} week`)}</p></div>`).join('\n')}</div>
@@ -198,7 +203,7 @@ ${races.map((r) => `<div class="race${r === 'marathon' ? ' on' : ''}" id="previe
 
 <section class="sec"><div class="wrap split">
 <div id="threshold"><h2>What does threshold effort feel like?</h2><p>Think of a controlled 7 out of 10. You can say a few words between breaths. If you’re sprinting to finish each repeat, ease back. In these plans, effort guides the workout.</p><p>${link('/guides/threshold-running.html', 'Read the threshold guide')}</p></div>
-<div id="delivery"><h2>How will I get my plan?</h2><p>A fixed plan comes as a PDF you can keep on your phone or print. It lists every workout for all 16 weeks, with the distance and the effort to aim for.</p></div>
+<div><h2>What if I don’t have a race time?</h2><p>Leave the result boxes blank. The Paces tab explains how each effort feels. When you do have a recent result, enter it to see estimated training paces.</p></div>
 </div></section>
 
 <section class="sec sec-top0" id="faq"><div class="wrap split-list"><h2>Plan questions</h2>${faqList(faq)}</div></section>`,
@@ -310,19 +315,19 @@ function policies() {
     title: 'Terms, Privacy, Refunds and Pausing | Mason Watkins Athletics',
     description: 'Read the Mason Watkins Athletics coaching terms: monthly billing, refunds, cancelling or pausing with 3 days’ notice, and how your information is handled.',
     body: `<section class="top"><div class="wrap"><h1 class="display">Terms and policies</h1>
-<p class="lead">Last updated December 22, 2026. Questions about any of this go to ${mail()}.</p></div></section>
+<p class="lead">Last updated December 23, 2026. Questions about any of this go to ${mail()}.</p></div></section>
 <div class="wrap sec sec-tight reading"><article class="prose">
 <h2 id="privacy">Privacy</h2>
 <h3>What I collect</h3><ul><li><b>Contact details:</b> name, email, phone, preferred contact method and age.</li><li><b>Running history:</b> years running, race PRs, current mileage, recent long runs and training consistency.</li><li><b>Training and tracker data from the last 4–8 weeks:</b> the platform you use, a profile or export link, and mileage, workouts, paces, and heart rate or power if you use them.</li><li><b>Schedule and lifestyle:</b> job type, daily demands, sleep and the time you have to train.</li><li><b>Injury, health and goal notes:</b> injuries and niggles, problem areas, strength and mobility habits, fueling notes, and your goal race and target.</li></ul>
-<h3>How it is used</h3><p>Only to coach you: to build and adjust your plan and to communicate with you. It is never sold and never shared publicly.</p>
+<h3>How it is used</h3><p>I use coaching details to build and adjust your plan and to communicate with you. If you email for a launch update, I use that request to send one update about your chosen plan. I never sell your information or share it publicly.</p>
 <h3>Who else handles it</h3><p>Only the services that make coaching work: Stripe for payments (your card details go to Stripe; I never see your full card number), the form service that delivers your intake answers to me, and the messaging apps you choose to use with me, such as email, Discord or WhatsApp.</p>
 <h3>Website analytics</h3><p>If this site uses Google Analytics, it asks you first. If you decline, analytics doesn’t load. Names, emails and anything you type into a form are never sent to analytics.</p><p data-consent hidden><button class="btn btn-line" type="button">Change analytics choice</button></p>
-<h3>How long it is kept</h3><p>Your information is kept only while you are being coached. When you stop being coached, I delete your intake answers, training data and notes. The only exception is payment and billing records that Stripe holds and that I am required to keep for tax purposes.</p>
+<h3>How long it is kept</h3><p>Your coaching information is kept only while you are being coached. When you stop being coached, I delete your intake answers, training data and notes. The only exception is payment and billing records that Stripe holds and that I am required to keep for tax purposes.</p>
 <h3>Your right to delete</h3><p>You can ask me to see, correct or delete your information at any time. Email ${mail()} with your request. I’ll confirm once it’s done.</p>
 <h3>Athletes under 18</h3><p>A parent or guardian must agree before an athlete under 18 completes the intake form.</p>
 <h2 id="terms">Coaching terms</h2>
-<h3>Billing and renewal</h3><p>Full Coaching costs $79 per month (USD). 1:1 Premium costs $139 per month (USD).</p><p>Coaching is a month-to-month arrangement, with no joining or lock-in fees. Your plan renews automatically each month until you pause or cancel.</p><p>Training Plans are one-time purchases of a 16-week plan, delivered as a PDF by email. Plans are followed as written and are not changed after purchase. You can reach out by email with any questions.</p>
-<h3>Starting your program</h3><p>After you sign up, complete the athlete intake form. I’ll deliver your custom plan within 48 hours of receiving the completed form. We’ll review the plan on a kickoff call and agree on your training start date.</p>
+<h3>Billing and renewal</h3><p>Full Coaching costs $79 per month (USD). 1:1 Premium costs $139 per month (USD).</p><p>Coaching is a month-to-month arrangement, with no joining or lock-in fees. Your plan renews automatically each month until you pause or cancel.</p><p id="fixed">Self-guided plans are offered separately as a one-time 16-week workbook for Google Sheets or Excel, delivered by email. Plans are followed as written and are not changed after purchase. You can reach out by email with any questions. See ${link('/training-plans.html', 'plan availability')}.</p>
+<h3>Starting your program</h3><p>After you sign up for monthly coaching, complete the athlete intake form. I’ll deliver your custom plan within 48 hours of receiving the completed form. We’ll review the plan on a kickoff call and agree on your training start date.</p>
 <h3>Health and safety</h3><p>Running and exercise carry a risk of injury. Check with a doctor before starting any training program, especially if you have a medical condition or have been inactive.</p><p>Coaching provided here is not medical advice. Stop training and seek medical help if you feel pain, dizziness or anything that seems wrong.</p>
 <h2 id="cancellation">Cancelling</h2><p>Coaching is month-to-month with no lock-in. To cancel, email ${mail()} <b>at least 3 days before your next billing date</b>.</p>
 <h2 id="refunds">Refunds</h2><p>Refunds are handled case by case, at my discretion.</p><ul><li>If half of the billing month has already passed, a refund generally is not issued.</li><li>If a payment was made by accident, or you ask within a day or two of paying, a refund may be issued depending on the situation.</li></ul><p>To ask for a refund, email ${mail()} with your name, the date you paid and what happened.</p>

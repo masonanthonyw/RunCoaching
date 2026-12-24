@@ -1,3 +1,4 @@
+import { products } from './plan-shop.mjs';
 // Generates every public page and the sitemap, then checks the result. Run: node src/build.mjs
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -57,10 +58,10 @@ for (const p of all) {
   assert.equal(new Set(ids(h)).size, ids(h).length, `${p.url}: duplicate id`);
   assert(!/undefined|\[object|NaN|\$\{/.test(h), `${p.url}: template leak`);
   if (!p.noindex) assert(p.title.length <= 70 && p.description.length >= 110 && p.description.length <= 165, `${p.url}: title ${p.title.length}, description ${p.description.length}`);
-  // An old Stripe link would still charge the old price, so only a tier's own checkout may hold one.
-  assert.deepEqual(h.match(/https:\/\/[a-z.]*stripe\.com[^"]*/g) || [], TIERS.filter((t) => t.checkout === p.url).map((t) => t.pay), `${p.url}: unexpected Stripe link`);
+  // Only explicitly approved URLs on each page. The fixed-plan preview launches with no sales.
+  assert.deepEqual(h.match(/https:\/\/[a-z.]*stripe\.com[^"]*/g) || [], p.url === '/training-plans.html' ? products.map(p => p.buy).filter(Boolean) : TIERS.filter((t) => t.checkout === p.url).map((t) => t.pay), `${p.url}: unexpected Stripe link`);
   for (const [, href] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (/^https:/.test(href) || href === `mailto:${EMAIL}`) continue;
+    if (/^https:/.test(href) || href === `mailto:${EMAIL}` || href.startsWith(`mailto:${EMAIL}?subject=`)) continue;
     const [path, hash] = href.split('#');
     const target = path || p.url;
     assert(html[target] || existsSync(join(root, target)), `${p.url}: broken link ${href}`);
