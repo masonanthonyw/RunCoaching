@@ -16,7 +16,7 @@ function home(guides) {
     ['Do I need to be fast?', 'No. I coach every level, from a first 5K to experienced marathoners chasing a time.'],
     ['Is there a contract?', 'No. Coaching runs month to month, with no joining fee and no lock-in.'],
     ['How do I start?', `For coaching, choose Full Coaching or 1:1 Premium, then complete the intake form. I build your plan within 48 hours of receiving it. ${link('/plans.html#how-it-works', 'See each step')}.`],
-    ['What if I only want a plan?', `My 16-week plans are self-guided workbooks for Google Sheets or Excel. Check the preview for each plan’s price and availability. The plan stays as written, so it suits runners who can move sessions around on their own. ${link('/training-plans.html', 'Preview the weeks')}.`],
+    ['What if I only want a plan?', `My 16-week plans are self-guided and run in Google Sheets. They cost $15 to $25, once. The plan stays as written, so it suits runners who can move sessions around on their own. ${link('/training-plans.html', 'Preview the weeks')}.`],
     ['Where does my training live?', 'I email your plan to you, with the effort to aim for on every run. You tell me how it went at your weekly check-in, or on Discord any time.'],
   ];
   return {
@@ -78,7 +78,7 @@ function plans() {
     ['Do you coach runners under 18?', 'Yes, with a parent or guardian’s agreement before the athlete completes the intake form.'],
   ];
   const rows = [
-    ['Price (USD)', link('/training-plans.html', '$15–$25 planned, one time'), '$79 a month', '$139 a month'],
+    ['Price (USD)', link('/training-plans.html', '$15–$25, one time'), '$79 a month', '$139 a month'],
     ['Plan for your goal race', 'Yes', 'Yes, custom', 'Yes, custom'],
     ['Weekly check-in', 'No', 'Yes', 'Yes'],
     ['Weekly adjustments', 'No', 'Yes', 'Yes'],
@@ -157,7 +157,8 @@ function trainingPlans() {
   const races = Object.keys(RACES);
   const faq = [
     ['Which level should I pick?', 'Compare the starting mileage, recent long run and number of days with the last month of your running. If two levels fit, choose the one you could still manage during a busy week. Couch starts with walking. Foundation for longer races requires a running base.'],
-    ['Do I have to pay monthly?', 'No. The price covers one distance and level for all 16 weeks. Choose Google Sheets with a free Google account or use Excel if you have it.'],
+    ['Do I have to pay monthly?', 'No. The price covers one distance and level for all 16 weeks. You need a free Google account to use it in Google Sheets.'],
+    ['Can I get a refund?', `Plan sales are final. If you bought one by accident, email ${mail()} and I’ll look into it. See the ${link('/policies.html#plan-refunds', 'plan refund terms')}.`],
     ['Can the plan change after I buy it?', `Entering a date or race result updates the calendar or pace estimates. The workouts stay as written. Email ${mail()} for file help. For weekly changes and feedback, ${link('/plans.html#compare','compare coaching')}.`],
     ['What happens if I miss a day?', 'Leave that row unticked. The calendar keeps moving. If you need a different weekly schedule, ask me about coaching.'],
   ];
@@ -171,20 +172,20 @@ function trainingPlans() {
   return {
     url: '/training-plans.html', file: 'training-plans.html', faq,
     title: '5K to Marathon 16-Week Training Plans | Mason Watkins Athletics',
-    description: 'Compare 16 running plans for Google Sheets or Excel. See starting mileage, peak distance and a full sample week from Couch to 5K through marathon.',
+    description: 'Compare 16 running plans for Google Sheets. See starting mileage, peak distance and a full sample week from Couch to 5K through marathon.',
     body: `<section class="top shop-top"><div class="wrap"><h1><span class="h1-label">16-week running plans · 5K to marathon</span> <span class="display">Find your starting line</span></h1>
-<p class="lead">A calendar, pace calculator and run log in Google Sheets or Excel. Choose a race and see how week one fits your running.</p>
+<p class="lead">A calendar, pace calculator and run log in Google Sheets. Choose a race and see how week one fits your running.</p>
 <div class="shop-jumps"><a href="#comparison">Compare all 16 plans</a><a href="#start-date">Check your start date</a><a href="#demo">Try the run log</a></div></div></section>
 <section class="sec sec-tight" id="sample"><div class="wrap">
 <h2 class="vh">Sample training week</h2>
-<form class="picker" data-picker>${pick('race','Race · planned one-time price (USD)',races.map(r=>[r,RACES[r].name+' <b>$'+prices[r]+'</b>']),'5k')}${pick('level','Level',[['base','Couch'], ...Object.entries(LEVELS).map(([id,l])=>[id,l.name])],'beg')}</form>
+<form class="picker" data-picker>${pick('race','Race · one-time price (USD)',races.map(r=>[r,RACES[r].name+' <b>$'+prices[r]+'</b>']),'5k')}${pick('level','Level',[['base','Couch'], ...Object.entries(LEVELS).map(([id,l])=>[id,l.name])],'beg')}</form>
 <p class="vh" aria-live="polite" data-announcer></p>
 ${races.map(r => `<div class="race${r === '5k' ? ' on' : ''}" id="preview-${r}" data-race-group="${r}" tabindex="-1">${products.filter(p=>p.race===r).map(weekPanel).join('\n')}</div>`).join('\n')}
 <p class="note">Effort is given as RPE, a 1 to 10 scale of how hard it feels. 3 to 4 is easy and conversational, 5 to 6 is steady, 7 is threshold, 8 and above is hard.</p>
 </div></section>
 
 <section class="sec ink"><div class="wrap split">
-<div id="delivery"><h2>What comes with your plan?</h2><p>One workbook with all 16 weeks, strength and mobility instructions, a race-day checklist and a short video walkthrough. After purchase, look for an email with the workbook and video. Save a blank backup before you log your first run. If your email app doesn’t open, send the plan name to ${mail()} for a launch update.</p>
+<div id="delivery"><h2>What comes with your plan?</h2><p>One Google Sheet with all 16 weeks, strength and mobility instructions, a race-day checklist and a run log, plus a short video walkthrough. After you pay, I send an email to the address you used at checkout. Open the link, sign in with a free Google account and choose <b>Make a copy</b>. That copy is yours. If the email isn’t there within an hour, check spam, then email ${mail()}.</p>
 <p>Want me to review your training and adjust next week? ${link('/plans.html#compare','Compare coaching')}.</p></div>
 <form class="count" id="start-date" data-countdown><h3>When would week one start?</h3><label for="race-date">Your race date</label><input type="date" id="race-date" required><button class="btn btn-light" type="submit">Count back 16 weeks</button><output for="race-date" aria-live="polite"></output>
 <noscript><p>Count back 15 weeks from the Monday of race week.</p></noscript></form>
@@ -319,18 +320,19 @@ function policies() {
 <div class="wrap sec sec-tight reading"><article class="prose">
 <h2 id="privacy">Privacy</h2>
 <h3>What I collect</h3><ul><li><b>Contact details:</b> name, email, phone, preferred contact method and age.</li><li><b>Running history:</b> years running, race PRs, current mileage, recent long runs and training consistency.</li><li><b>Training and tracker data from the last 4–8 weeks:</b> the platform you use, a profile or export link, and mileage, workouts, paces, and heart rate or power if you use them.</li><li><b>Schedule and lifestyle:</b> job type, daily demands, sleep and the time you have to train.</li><li><b>Injury, health and goal notes:</b> injuries and niggles, problem areas, strength and mobility habits, fueling notes, and your goal race and target.</li></ul>
-<h3>How it is used</h3><p>I use coaching details to build and adjust your plan and to communicate with you. If you email for a launch update, I use that request to send one update about your chosen plan. I never sell your information or share it publicly.</p>
-<h3>Who else handles it</h3><p>Only the services that make coaching work: Stripe for payments (your card details go to Stripe; I never see your full card number), the form service that delivers your intake answers to me, and the messaging apps you choose to use with me, such as email, Discord or WhatsApp.</p>
+<h3>How it is used</h3><p>I use coaching details to build and adjust your plan and to communicate with you. If you buy a 16-week plan, I use the email from your checkout to send it to you and help if something goes wrong. I never sell your information or share it publicly.</p>
+<h3>Who else handles it</h3><p>Only the services that make coaching work: Stripe for payments (your card details go to Stripe; I never see your full card number), Google for sending 16-week plans and hosting the sheet, the form service that delivers your intake answers to me, and the messaging apps you choose to use with me, such as email, Discord or WhatsApp.</p>
 <h3>Website analytics</h3><p>If this site uses Google Analytics, it asks you first. If you decline, analytics doesn’t load. Names, emails and anything you type into a form are never sent to analytics.</p><p data-consent hidden><button class="btn btn-line" type="button">Change analytics choice</button></p>
 <h3>How long it is kept</h3><p>Your coaching information is kept only while you are being coached. When you stop being coached, I delete your intake answers, training data and notes. The only exception is payment and billing records that Stripe holds and that I am required to keep for tax purposes.</p>
 <h3>Your right to delete</h3><p>You can ask me to see, correct or delete your information at any time. Email ${mail()} with your request. I’ll confirm once it’s done.</p>
 <h3>Athletes under 18</h3><p>A parent or guardian must agree before an athlete under 18 completes the intake form.</p>
 <h2 id="terms">Coaching terms</h2>
-<h3>Billing and renewal</h3><p>Full Coaching costs $79 per month (USD). 1:1 Premium costs $139 per month (USD).</p><p>Coaching is a month-to-month arrangement, with no joining or lock-in fees. Your plan renews automatically each month until you pause or cancel.</p><p id="fixed">Self-guided plans are offered separately as a one-time 16-week workbook for Google Sheets or Excel, delivered by email. Plans are followed as written and are not changed after purchase. You can reach out by email with any questions. See ${link('/training-plans.html', 'plan availability')}.</p>
+<h3>Billing and renewal</h3><p>Full Coaching costs $79 per month (USD). 1:1 Premium costs $139 per month (USD).</p><p>Coaching is a month-to-month arrangement, with no joining or lock-in fees. Your plan renews automatically each month until you pause or cancel.</p><p id="fixed">Self-guided plans are sold separately as a one-time purchase. You get a 16-week plan in Google Sheets, delivered by email, for your own use. You need a free Google account. Plans are followed as written and are not changed after purchase. You can reach out by email with any questions. See ${link('/training-plans.html', 'all 16 plans')} and the ${link('#plan-refunds', 'plan refund terms')}.</p>
 <h3>Starting your program</h3><p>After you sign up for monthly coaching, complete the athlete intake form. I’ll deliver your custom plan within 48 hours of receiving the completed form. We’ll review the plan on a kickoff call and agree on your training start date.</p>
 <h3>Health and safety</h3><p>Running and exercise carry a risk of injury. Check with a doctor before starting any training program, especially if you have a medical condition or have been inactive.</p><p>Coaching provided here is not medical advice. Stop training and seek medical help if you feel pain, dizziness or anything that seems wrong.</p>
 <h2 id="cancellation">Cancelling</h2><p>Coaching is month-to-month with no lock-in. To cancel, email ${mail()} <b>at least 3 days before your next billing date</b>.</p>
-<h2 id="refunds">Refunds</h2><p>Refunds are handled case by case, at my discretion.</p><ul><li>If half of the billing month has already passed, a refund generally is not issued.</li><li>If a payment was made by accident, or you ask within a day or two of paying, a refund may be issued depending on the situation.</li></ul><p>To ask for a refund, email ${mail()} with your name, the date you paid and what happened.</p>
+<h2 id="refunds">Refunds</h2><h3>Monthly coaching</h3><p>Refunds are handled case by case, at my discretion.</p><ul><li>If half of the billing month has already passed, a refund generally is not issued.</li><li>If a payment was made by accident, or you ask within a day or two of paying, a refund may be issued depending on the situation.</li></ul><p>To ask for a refund, email ${mail()} with your name, the date you paid and what happened.</p>
+<h3 id="plan-refunds">16-week plans</h3><p>All sales of 16-week plans are final. If something went wrong, such as buying a plan by accident or paying twice, email ${mail()} with your name, the plan, the date you paid and what happened. I’ll look into it. Any refund is up to Mason Watkins Athletics, except where the law gives you the right to one.</p>
 <h2 id="pause">Pausing</h2><p>Programs are flexible and can be paused if you need some time off.</p><ul><li>To pause coaching and billing, email ${mail()} <b>at least 3 days before your next billing date</b>.</li><li>Include a brief reason explaining the issue or situation, such as injury, illness, travel or a busy stretch at work, so I understand what is going on.</li></ul><p>When you are ready to start again, email me and we will pick your training back up.</p>
 </article><aside><nav class="toc" aria-label="Policies on this page"><h2>On this page</h2>${sections.map(([id, t]) => link('#' + id, t)).join('')}</nav></aside></div>`,
   };

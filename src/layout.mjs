@@ -138,7 +138,7 @@ ${TIERS.map((t) => `<article id="${t.id}"${t.tier === 'premium' ? ' class="is-pr
 <p>${t.who}</p>
 ${ticks(t.features)}
 <a class="btn${t.tier === 'premium' ? '' : ' btn-line'}" href="${t.checkout}" data-ev="select_offer" data-tier="${t.tier}" data-place="${place}">Start ${t.name}</a></article>`).join('\n')}
-<article class="is-fixed"><div><h3>16-week training plan</h3><p>Pick a race and a starting level. Get your 16 weeks in Google Sheets or Excel, with a run log, pace calculator and race-day checklist. Planned at $15–$25 once, without weekly coaching. Check each preview for availability.</p></div>
+<article class="is-fixed"><div><h3>16-week training plan</h3><p>Pick a race and a starting level. Get your 16 weeks in Google Sheets, with a run log, pace calculator and race-day checklist. $15–$25 once, without weekly coaching.</p></div>
 <a class="btn btn-line" href="/training-plans.html" data-ev="select_offer" data-tier="fixed" data-place="${place}">See sample weeks</a></article>
 </div>`;
 

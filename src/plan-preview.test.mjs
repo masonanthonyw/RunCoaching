@@ -20,7 +20,9 @@ test('16 distinct plans, with one complete public week per product', () => {
   }
 });
 
-test('no private files, customer data or checkout URLs in the prelaunch page', () => {
-  assert.doesNotMatch(page, /drive\.google|docs\.google|\.xlsx"|\.mp4"|stripe\.com|rk_(test|live)_|as a PDF|12 plans/i);
-  assert.equal((page.match(/data-ev="plan_interest"/g)||[]).length,16);
+test('no private files, keys or test links, and one buy or launch button per plan', () => {
+  assert.doesNotMatch(page, /drive\.google|docs\.google|\.xlsx"|\.mp4"|stripe\.com\/test_|excel|rk_(test|live)_|as a PDF|12 plans/i);
+  const buy = [...page.matchAll(/data-ev="plan_checkout" data-tier="([^"]+)" href="([^"]+)"/g)].map(m=>[m[1],m[2]]);
+  assert.deepEqual(buy, products.filter(p=>p.buy).map(p=>[p.id,p.buy]));
+  assert.equal((page.match(/data-ev="plan_interest"/g)||[]).length,16-buy.length);
 });
