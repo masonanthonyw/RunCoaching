@@ -27,7 +27,7 @@ function home(guides) {
 <div class="hero-copy"><h1><span class="h1-label">Online running coach, 5K to marathon</span> <span class="display">Your week first. Then the plan.</span></h1>
 <p class="lead">I’m Mason Watkins. I coach runners who fit training around jobs, shifts and families. Every week I look at how it went, change what needs changing and tell you why.</p>
 <p class="actions"><a class="btn" href="/plans.html" data-ev="compare_coaching" data-place="home-hero">Compare coaching</a><a class="btn btn-line" href="/training-plans.html" data-ev="sample_week_link" data-place="home-hero">Explore 16-week plans</a></p>
-<p class="hero-facts">From $79 a month (USD), month to month. Your coach has run a 4:13 mile and a 69:04 half marathon.</p></div>
+<p class="hero-facts">From $79 a month (USD), month to month. I’ve run a 4:13 mile and a 69:04 half marathon.</p></div>
 <div class="hero-photo">${portrait('fetchpriority="high"')}</div>
 </div></section>
 
@@ -46,10 +46,10 @@ ${offers('home')}
 </div></section>
 
 <section class="sec ink"><div class="wrap split">
-<div><h2>I’ve trained around physical work, too</h2>
-<p>I’ve worked HVAC jobs for most of my life to support my running. Along the way I’ve raced for 10 years, coached for four and earned a bachelor’s degree in Sports Coaching &amp; Exercise Science.</p>
-<p>I know what a hard session asks of you. I also know what a long shift takes out first.</p>
-<p>${link('/about.html', 'More about me and how I coach')}</p></div>
+<div><h2>What did you do before you ran?</h2>
+<p>Six miles on a day off and six miles after a long shift look the same in a training log. I’ve worked in HVAC most of my life. I can tell you they feel a whole lot different.</p>
+<p>So if you tell me you struggled through a run that’s usually easy, I’m going to ask how your day went before I ask what pace you ran.</p>
+<p>${link('/about.html', 'How I started coaching myself')}</p></div>
 <div>${track()}<p class="caption">One 400 m lap at my mile race pace, and the same lap at an easy pace. Most of your week belongs to the slower dot.</p></div>
 </div></section>
 
@@ -217,30 +217,34 @@ function about() {
     url: '/about.html', file: 'about.html', type: 'profile',
     schema: [{ '@type': 'ProfilePage', '@id': 'https://masonwatkinsathletics.com/about.html#page', mainEntity: { '@id': 'https://masonwatkinsathletics.com/#mason-watkins' } }],
     title: 'About Coach Mason Watkins | Mason Watkins Athletics',
-    description: 'Mason Watkins is an online running coach with a 4:13 mile, a 69:04 half marathon and years of training around HVAC work. See how he coaches and why.',
+    description: 'I ran college track while working in HVAC and at a Mississippi fire department. Here’s what changed when I started coaching myself and how I coach runners today.',
     body: `<section class="hero hero-about"><div class="wrap">
 <div class="hero-copy"><h1><span class="h1-label">Online running coach</span> <span class="display">Mason Watkins</span></h1>
-<p class="lead">I coach driven people with full lives, from high school runners to busy professionals with families to senior athletes. My job is to make the training fit, and to make sure you know why it’s there.</p></div>
+<p class="lead">I tried to quit running in eighth grade. Then I ran my first race and ended up building my whole life around the sport I’d wanted to quit.</p></div>
 <div class="hero-photo">${portrait('fetchpriority="high"')}</div>
 </div></section>
 
-<section class="sec"><div class="wrap split">
-<div class="prose"><h2>I almost quit. Then I raced.</h2>
-<p>I started running in 8th grade and tried to quit almost right away. Then I ran my first race and fell in love with the sport.</p>
-<p>Since then I’ve kept competing and kept studying the science behind it. For most of that time I’ve also worked blue-collar HVAC jobs to support my running. I know firsthand what it takes to balance full-time physical work, everything at home and a serious training load.</p>
-<p>That’s why I start with your week. A plan that ignores your job is only useful until your job gets busy.</p></div>
-<dl class="facts"><div><dt>Racing</dt><dd>10 years of competitive running</dd></div><div><dt>Personal bests</dt><dd>4:13 mile, 69:04 half marathon</dd></div><div><dt>Coaching</dt><dd>4 years</dd></div><div><dt>Education</dt><dd>Bachelor’s degree in Sports Coaching &amp; Exercise Science</dd></div><div><dt>Clinic experience</dt><dd>6 months working alongside a sports performance physical therapist</dd></div></dl>
+<section class="sec"><div class="wrap split coach-story">
+<div class="prose"><h2>I had my week backwards</h2>
+<p>I’ve worked in HVAC most of my life. I’ve also done concrete work and spent five years with a fire department in Mississippi. I ran track in community college and at the Division I level. For part of that time, I was fitting practice and a full course load around HVAC jobs and shifts at the station.</p>
+<p>Coaches left for other jobs. At one point I had to take time off from school because I couldn’t afford to stay. After years of disappointing races, there were days when the thing I cared about most was the last thing I felt like doing.</p>
+<p>For years I tried to fit work around my running. Eventually I started with my shifts and looked for days when I’d have time to train hard and recover.</p>
+<p>Running mattered as much as it ever had. It just went on the calendar second.</p>
+<h2>What I learned coaching myself</h2>
+<p>I used to see a workout another college runner or a pro was doing and think I ought to be doing it too. When I started coaching myself, I had to figure out what was costing me time in my own races. That changed which workouts I picked.</p>
+<p>Within a few months, I started having the breakthroughs I’d been chasing for years.</p>
+<p>Coaching is my full-time job now. When we talk about your goals, I want to hear how your last race went. I also want to know what time you get off work on Thursday.</p></div>
+<dl class="facts"><div><dt>Racing</dt><dd>Over 10 years of competitive running</dd></div><div><dt>Personal bests</dt><dd>4:13 mile, 69:04 half marathon</dd></div><div><dt>Coaching</dt><dd>4 years</dd></div><div><dt>Education</dt><dd>Bachelor’s degree in Sports Coaching &amp; Exercise Science</dd></div><div><dt>Clinic experience</dt><dd>6 months working alongside a sports performance physical therapist</dd></div></dl>
 </div></section>
 
-<section class="sec ink"><div class="wrap">
-<div class="intro"><h2>How I coach</h2></div>
+<section class="sec mist coach-questions"><div class="wrap">
 <div class="beliefs">
-<div><h3>Your life sets the schedule</h3><p>Training fits inside work, family and recovery. When the week changes, the plan does too.</p></div>
-<div><h3>Every hard day has a reason</h3><p>You should be able to say what a session is for in one sentence. If you can’t, I haven’t explained it well enough.</p></div>
-<div><h3>Effort first, pace second</h3><p>Recent races and how sessions feel set your paces. ${link('/guides/threshold-running.html', 'Here’s how that works for threshold')}.</p></div>
-<div><h3>Steady months beat heroic weeks</h3><p>I’d rather you finish a week able to repeat it than finish it wrecked.</p></div>
-<div><h3>Strength is part of running</h3><p>Lifting and mobility go in the plan next to your runs.</p></div>
-<div><h3>I know where my job ends</h3><p>I’m a coach. I don’t diagnose injuries, prescribe diets or promise a finishing time. When something is beyond my role, I’ll say so.</p></div>
+<div><h3>How did you finish?</h3><p>Say you’re trying to break 20 minutes in the 5K. I want to know when you started to struggle last time, or if you crossed the line thinking you had more in you.</p></div>
+<div><h3>Why this workout?</h3><p>If you ask why we’re doing a session, I should be able to tell you in one sentence how it helps you get ready for your race.</p></div>
+<div><h3>How did that pace feel?</h3><p>I use your recent races to set a starting pace. How you felt on the last repeat tells me whether we got it right. ${link('/guides/threshold-running.html', 'Here’s how that works for threshold')}.</p></div>
+<div><h3>What if work runs late?</h3><p>If you miss Friday’s workout and Sunday’s long run matters most this week, we’ll let Friday go and keep Saturday easy.</p></div>
+<div><h3>Where does lifting fit?</h3><p>We’ll plan your strength and mobility work alongside your runs so you know which days you need extra time.</p></div>
+<div><h3>What’s outside my role?</h3><p>I’m a coach. I don’t diagnose injuries, prescribe diets or promise a finishing time. When something is beyond my role, I’ll say so.</p></div>
 </div></div></section>
 
 <section class="sec"><div class="wrap"><figure class="quote"><blockquote>His plans made me so much more confident about my training and why I’m doing every single workout.</blockquote><figcaption>Kendall R., half marathon. ${link('/results.html', 'Read more athlete reviews')}</figcaption></figure></div></section>

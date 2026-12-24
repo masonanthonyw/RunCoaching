@@ -277,6 +277,15 @@ html:not(.js) .picker{display:none}
 @media(min-width:760px){.distances{grid-template-columns:1fr 1fr}}
 
 /* About */
+.coach-story .prose p+h2{margin-top:clamp(32px,3vw,42px)}
+.coach-questions{padding-block:clamp(44px,5vw,72px)}
+.coach-questions .beliefs p{color:var(--ink)}
+@media(min-width:900px){
+  .coach-story{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+}
+@media(min-width:900px) and (min-height:760px){
+  .coach-story .facts{position:sticky;top:clamp(96px,14vh,160px)}
+}
 .facts div{padding:18px 0;border-top:1px solid var(--rule)}
 .facts div:last-child{border-bottom:1px solid var(--rule)}
 .facts dt{font-size:16px;color:var(--slate)}
